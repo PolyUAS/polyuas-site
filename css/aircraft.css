@@ -4,7 +4,7 @@
 .lineup .line-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 .lineup h1 { position: absolute; left: var(--pad); top: 7rem; font-size: clamp(2.6rem, 6vw, 5.2rem); font-weight: 700; line-height: 1; }
 .lineup a { position: absolute; bottom: 0; width: 30%; height: 60%; transform: translateX(-50%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2.2rem; text-decoration: none; }
-.lineup .lu-shadowfax { left: 21.5%; } .lineup .lu-osiris { left: 53%; } .lineup .lu-munin { left: 82.5%; }
+.lineup .lu-shadowfax { left: 20.3%; } .lineup .lu-osiris { left: 53.5%; } .lineup .lu-munin { left: 83.2%; }
 .lineup a img { display: none; }
 .lineup span { display: flex; gap: .8rem; align-items: baseline; border-bottom: 2px solid transparent; transition: border-color .25s; }
 .lineup a:hover span { border-color: var(--poly-canyon); }
@@ -75,3 +75,4 @@
   .explode li button { min-height: 0; padding: 0 0 .2rem; font-size: 1.35rem; pointer-events: none; } .explode li > span { grid-template-rows: 1fr; } .explode li.on > span > i { padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .explode { height: auto; } .explode .stage { position: relative; } .explode li, .explode li > span { transition: none; } }
+@media (min-width: 861px) { .lineup::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(8, 16, 13, .7), rgba(8, 16, 13, 0) 45%, rgba(8, 16, 13, 0) 78%, var(--bg)); } .lineup h1, .lineup .row a { z-index: 2; } }

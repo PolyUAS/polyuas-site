@@ -1,4 +1,4 @@
-/* Aircraft pages: pins matched to their list, clips that play only on screen, exploded views scrubbed by scroll or slider. */
+/* Aircraft pages: pins matched to their list, clips that play only on screen, exploded views scrubbed by scroll; the aircraft tour. */
 (() => {
   "use strict";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -10,11 +10,11 @@
   const clips = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: 0.25 });
   document.querySelectorAll("video.clip").forEach((v) => { if (reduced) { v.controls = true; } else clips.observe(v); });
 
-  /* Exploded views. Scroll (or the slider, or a part name) sets a target; the picture eases toward it.
+  /* Exploded views. Scroll (or a part name) sets a target; the picture eases toward it.
      Each frame is stored cropped, with its place in the render, so the "camera" below can keep the aircraft filling the stage. */
   document.querySelectorAll("[data-explode]").forEach((sec) => {
     const M = JSON.parse(sec.querySelector("script").textContent), N = M.count, phone = innerWidth <= 860, base = sec.dataset.explode + (phone ? "m/" : "d/");
-    const canvas = sec.querySelector("canvas"), ctx = canvas.getContext("2d"), range = sec.querySelector("input"), caps = [...sec.querySelectorAll("li")];
+    const canvas = sec.querySelector("canvas"), ctx = canvas.getContext("2d"), caps = [...sec.querySelectorAll("li")];
     const A = 0.05, B = 0.86; // scroll before A holds it assembled, after B holds it apart
     const clamp = (x) => Math.min(1, Math.max(0, x)), frames = new Array(N);
     let goal = 0, now = 0, raf = 0, last = 0, started = false, shown = "";
@@ -40,7 +40,7 @@
       ctx.drawImage(frames[i], ox + b[0] * W * s, oy + b[1] * H * s, (b[2] - b[0]) * W * s, (b[3] - b[1]) * H * s);
       canvas.dataset.frame = i;
     }
-    function label() { let k = 0; caps.forEach((c, i) => { if (now >= +c.dataset.at - 0.005) k = i; }); caps.forEach((c, i) => { c.classList.toggle("on", i === k); c.firstChild.setAttribute("aria-current", i === k ? "step" : "false"); }); range.style.setProperty("--v", now); if (document.activeElement !== range || !range.matches(":active")) range.value = now * 1000; }
+    function label() { let k = 0; caps.forEach((c, i) => { if (now >= +c.dataset.at - 0.005) k = i; }); caps.forEach((c, i) => { c.classList.toggle("on", i === k); c.firstChild.setAttribute("aria-current", i === k ? "step" : "false"); }); }
     function tick(t) {
       const dt = Math.min(0.05, Math.max(0.004, (t - last) / 1000)); last = t;
       now += (goal - now) * (1 - Math.exp(-dt * 9));
@@ -59,10 +59,47 @@
     const span = () => sec.offsetHeight - innerHeight;
     const onScroll = () => { if (!reduced) go(warp((-sec.getBoundingClientRect().top / span() - A) / (B - A))); };
     const jump = (v, how) => { load(); if (reduced) go(v); else scrollTo({ top: sec.offsetTop + (A + unwarp(v) * (B - A)) * span(), behavior: how }); };
-    range.addEventListener("input", () => jump(range.value / 1000, "instant"));
     // a part name takes you to the moment its parts are fully out
     caps.forEach((c, i) => c.firstChild.addEventListener("click", () => jump(i === 0 ? 0 : i === caps.length - 1 ? 1 : +caps[i + 1].dataset.at - 0.012, "smooth")));
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: "100% 0px" }).observe(sec);
     addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", size); size(); label(); onScroll();
+  });
+
+  /* Tour: the lineup render fills the stage, then scroll flies the camera onto each aircraft in turn.
+     A view is: image point (u, v) placed at screen point (x, y) at scale s. Views blend with scale on a log curve so the zoom feels even. */
+  document.querySelectorAll("[data-tour]").forEach((sec) => {
+    const stage = sec.querySelector(".stage"), img = sec.querySelector(".tour-img"), cards = [...sec.querySelectorAll(".tc")], title = sec.querySelector(".tour-title"), side = sec.querySelector(".tour-side");
+    const IW = 2880, IH = 1620, boxes = cards.map((c) => c.dataset.box.split(",").map(Number));
+    // where the scroll holds still (pairs of [progress, view]); views: 0 = the whole lineup, 1..3 = each aircraft
+    const K = [[0, 0], [0.1, 0], [0.24, 1], [0.37, 1], [0.51, 2], [0.64, 2], [0.78, 3], [1, 3]];
+    const ease = (x) => x * x * x * (x * (6 * x - 15) + 10);
+    const at = (p) => { for (let i = 0; i < K.length - 1; i++) { const [p0, v0] = K[i], [p1, v1] = K[i + 1]; if (p <= p1) return v0 === v1 ? v0 : v0 + (v1 - v0) * ease((p - p0) / (p1 - p0)); } return 3; };
+    let goal = 0, now = 0, raf = 0, last = 0, W = 0, H = 0, views = [];
+    function layout() {
+      W = stage.clientWidth; H = stage.clientHeight; const phone = W <= 860;
+      const full = phone ? { s: W / (IW * 0.93), u: 0.5, v: 0.66, x: W / 2, y: H * 0.45 } : { s: Math.max(W / IW, H / IH), u: 0.5, v: 0.62, x: W / 2, y: H * 0.62 };
+      // free area beside (desktop) or above (phone) the facts card
+      const ax = phone ? 12 : W * 0.34, ay = phone ? 92 : 96, aw = phone ? W - 24 : W * 0.62, ah = phone ? H - ay - 300 : H - ay - 40;
+      views = [full, ...boxes.map(([x0, y0, x1, y1]) => { const m = 0.04, bw = (x1 - x0 + 2 * m) * IW, bh = (y1 - y0 + 2 * m) * IH; return { s: Math.min(aw / bw, ah / bh), u: (x0 + x1) / 2, v: (y0 + y1) / 2, x: ax + aw / 2, y: ay + ah / 2 }; })];
+    }
+    function render() {
+      const i = Math.min(2, Math.floor(now)), f = now - i, a = views[i], b = views[i + 1];
+      const ls = Math.log(a.s) + (Math.log(b.s) - Math.log(a.s)) * f, s = Math.exp(ls), mix = (k) => a[k] + (b[k] - a[k]) * f;
+      let tx = mix("x") - mix("u") * IW * s, ty = mix("y") - mix("v") * IH * s;
+      if (W > 860 && IH * s >= H) ty = Math.min(0, Math.max(H - IH * s, ty)); // the render's sides fade into the stage, so only its top and bottom are held to the frame
+      img.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${s.toFixed(5)})`;
+      side.style.opacity = Math.min(1, now * 1.5).toFixed(3);
+      title.style.opacity = Math.max(0, 1 - now * 2.2).toFixed(3);
+      cards.forEach((c, k) => { const o = Math.max(0, 1 - Math.abs(now - (k + 1)) * 2.4); c.style.opacity = o.toFixed(3); c.style.transform = `translate3d(0, ${((now - (k + 1)) * -24).toFixed(1)}px, 0)`; c.classList.toggle("on", o > 0.6); });
+      sec.dataset.view = now.toFixed(2);
+    }
+    function tick(t) {
+      const dt = Math.min(0.05, Math.max(0.004, (t - last) / 1000)); last = t;
+      now += (goal - now) * (1 - Math.exp(-dt * 8)); if (Math.abs(goal - now) < 0.0005) now = goal;
+      render(); raf = now === goal ? 0 : requestAnimationFrame(tick);
+    }
+    const onScroll = () => { const span = sec.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / span)); goal = at(p); if (reduced) { now = goal; render(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", () => { layout(); render(); });
+    layout(); now = goal = at(Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / (sec.offsetHeight - innerHeight)))); render();
   });
 })();

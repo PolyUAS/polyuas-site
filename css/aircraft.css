@@ -1,22 +1,5 @@
 /* aircraft pages: lineup, numbered breakdowns, clips, exploded views */
 .ac-year { color: var(--poly-canyon); font-weight: 600; }
-.lineup { position: relative; aspect-ratio: 2.25 / 1; min-height: 30rem; overflow: hidden; background: #111; }
-.lineup .line-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-.lineup h1 { position: absolute; left: var(--pad); top: 7rem; font-size: clamp(2.6rem, 6vw, 5.2rem); font-weight: 700; line-height: 1; }
-.lineup a { position: absolute; bottom: 0; width: 30%; height: 60%; transform: translateX(-50%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2.2rem; text-decoration: none; }
-.lineup .lu-shadowfax { left: 20.3%; } .lineup .lu-osiris { left: 53.5%; } .lineup .lu-munin { left: 83.2%; }
-.lineup a img { display: none; }
-.lineup span { display: flex; gap: .8rem; align-items: baseline; border-bottom: 2px solid transparent; transition: border-color .25s; }
-.lineup a:hover span { border-color: var(--poly-canyon); }
-.lineup b { font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 700; }
-@media (max-width: 860px) {
-  .lineup { aspect-ratio: auto; min-height: 0; height: auto; padding-top: 6.5rem; } .lineup .line-bg { display: none; }
-  .lineup h1 { position: static; padding: 0 var(--pad) 1.2rem; }
-  .lineup .row { display: grid; gap: 3px; }
-  .lineup .row a { position: relative; left: 0; width: 100%; height: auto; transform: none; display: block; padding: 0; }
-  .lineup a img { display: block; width: 100%; height: 15.5rem; object-fit: contain; padding: 1.2rem 1.2rem 3.4rem; background: radial-gradient(ellipse 62% 60% at 50% 42%, #7f9487, #3b5344 50%, rgba(8, 16, 13, 0) 100%), #08100d; }
-  .lineup span { position: absolute; left: var(--pad); right: var(--pad); bottom: .8rem; justify-content: space-between; }
-}
 .ac { scroll-margin-top: 3rem; }
 .ac-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 5vw, 5rem); align-items: end; margin-bottom: 3rem; }
 .ac-head h2 { font-size: clamp(2.8rem, 7vw, 6rem); line-height: 1; }
@@ -61,13 +44,7 @@
 .explode li > span { display: grid; grid-template-rows: 0fr; opacity: 0; color: var(--ink-2); transition: grid-template-rows .45s var(--ease), opacity .35s; }
 .explode li > span > i { overflow: hidden; font-style: normal; } .explode li.on > span { grid-template-rows: 1fr; opacity: 1; }
 .explode li.on > span > i { padding-bottom: .9rem; }
-.scrub { position: absolute; left: var(--pad); right: var(--pad); bottom: 3.6rem; pointer-events: auto; }
-.scrub span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.scrub input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 2.75rem; margin: 0; background: linear-gradient(to right, var(--poly-canyon) calc(var(--v, 0) * 100%), rgba(255, 255, 255, .22) 0) center / 100% 2px no-repeat; cursor: grab; }
-.scrub input:active { cursor: grabbing; }
-.scrub input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 0; background: var(--poly-canyon); }
-.scrub input::-moz-range-thumb { width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 0; background: var(--poly-canyon); }
-.explode button:focus-visible, .scrub input:focus-visible { outline: 3px solid var(--poly-canyon); outline-offset: 3px; }
+.explode button:focus-visible { outline: 3px solid var(--poly-canyon); outline-offset: 3px; }
 @media (max-width: 860px) {
   .explode { height: 260vh; } .explode .stage { background: radial-gradient(ellipse 85% 40% at 50% 46%, #8fa295, #46604f 46%, rgba(8, 16, 13, 0) 100%), #08100d; }
   .explode h2 { top: 6rem; }
@@ -75,4 +52,32 @@
   .explode li button { min-height: 0; padding: 0 0 .2rem; font-size: 1.35rem; pointer-events: none; } .explode li > span { grid-template-rows: 1fr; } .explode li.on > span > i { padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .explode { height: auto; } .explode .stage { position: relative; } .explode li, .explode li > span { transition: none; } }
-@media (min-width: 861px) { .lineup::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(8, 16, 13, .7), rgba(8, 16, 13, 0) 45%, rgba(8, 16, 13, 0) 78%, var(--bg)); } .lineup h1, .lineup .row a { z-index: 2; } }
+
+/* aircraft tour: sticky stage, the lineup render moves under it */
+.tour { height: 520vh; position: relative; }
+.tour .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0a0b0b; }
+.tour-img { position: absolute; left: 0; top: 0; width: 2880px; height: 1620px; max-width: none; transform-origin: 0 0; will-change: transform;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent); mask-composite: intersect; }
+.tour-side { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(to right, rgba(8, 16, 13, .92), rgba(8, 16, 13, .6) 26%, rgba(8, 16, 13, 0) 40%); }
+.tour-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(8, 16, 13, .75), rgba(8, 16, 13, 0) 30%), linear-gradient(to top, var(--bg), rgba(8, 16, 13, 0) 22%); }
+.tour-title { position: absolute; left: var(--pad); top: 7rem; font-size: clamp(2.6rem, 6vw, 5.2rem); font-weight: 700; line-height: 1; }
+.tc { position: absolute; left: var(--pad); bottom: clamp(2.5rem, 9vh, 6rem); width: min(26%, 22rem); opacity: 0; pointer-events: none; }
+.tc.on { pointer-events: auto; }
+.tc h2 { font-size: clamp(2.4rem, 4.4vw, 4rem); line-height: 1; margin: .2rem 0 1.4rem; }
+.tc dl { display: grid; gap: .55rem; margin: 0 0 1.4rem; }
+.tc dl div { display: flex; gap: .8rem; align-items: baseline; padding-top: .55rem; border-top: 1px solid rgba(255, 255, 255, .14); }
+.tc dt { font-weight: 700; font-size: 1.15rem; min-width: 4.6rem; color: var(--ink); } .tc dd { margin: 0; color: var(--ink-2); }
+.tc-go { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; } .tc-go a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--poly-canyon); text-underline-offset: .3em; text-decoration-thickness: 2px; }
+.tc-go a:hover { color: var(--poly-canyon); }
+@media (max-width: 860px) {
+  .tour { height: 470vh; } .tour-title { top: 6rem; }
+  .tc { left: var(--pad); right: var(--pad); width: auto; bottom: 4.6rem; }
+  .tour-side { background: linear-gradient(to top, rgba(8, 16, 13, .95), rgba(8, 16, 13, .7) 34%, rgba(8, 16, 13, 0) 50%); } .tc h2 { margin-bottom: .9rem; }
+  .tc dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; } .tc dl div { display: block; } .tc dt { min-width: 0; } .tc dd { font-size: .9rem; line-height: 1.3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour { height: auto; } .tour .stage { position: relative; height: auto; overflow: visible; padding: 7rem var(--pad) 3rem; }
+  .tour-img { position: static; width: 100%; height: auto; transform: none !important; } .tour-shade { display: none; } .tour-title { position: static; margin-bottom: 1.5rem; }
+  .tc { position: static; width: auto; opacity: 1 !important; transform: none !important; pointer-events: auto; margin-top: 2.5rem; }
+}

@@ -19,9 +19,11 @@
     function draw() {
       const i = nearest(want); if (i < 0) return;
       const im = frames[i], cw = canvas.width, ch = canvas.height;
-      const s = cw < ch ? Math.min(cw * 1.25 / im.naturalWidth, ch / im.naturalHeight) : Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+      // keep clear of the fixed menu (and the slider below); on tall screens zoom in as the parts spread upward
+      const d = cw / canvas.clientWidth, t = 76 * d, hh = ch - t - 40 * d, w = im.naturalWidth, h = im.naturalHeight;
+      const s = cw < ch ? cw / w * (1.15 + 0.35 * i / (N - 1)) : Math.min(cw / w, hh / h) * 1.06;
       ctx.clearRect(0, 0, cw, ch);
-      ctx.drawImage(im, (cw - im.naturalWidth * s) / 2, (ch - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s);
+      ctx.drawImage(im, (cw - w * s) / 2, t + (hh - h * s) / 2, w * s, h * s);
       canvas.dataset.frame = i; sec.querySelector(".poster").style.visibility = "hidden";
     }
     function set(p) { want = Math.round(p * (N - 1)); let k = -1; caps.forEach((c, i) => { if (p >= +c.dataset.at) k = i; }); caps.forEach((c, i) => c.classList.toggle("on", i === k)); draw(); }

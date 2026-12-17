@@ -1,0 +1,35 @@
+{
+ "count": 90,
+ "captions": [
+  {
+   "at": 0.0,
+   "title": "Assembled",
+   "text": "25 pounds, ready to fly."
+  },
+  {
+   "at": 0.1,
+   "title": "Motors and props",
+   "text": "Four T-Motor MN6007 motors with 22-inch carbon-fibre props. A printed cone covers each speed controller."
+  },
+  {
+   "at": 0.32,
+   "title": "Battery and frame",
+   "text": "The lithium-ion pack sits on top of an aluminium ring frame."
+  },
+  {
+   "at": 0.5,
+   "title": "Camera and GPS",
+   "text": "The gimbal camera hangs off the nose, with the GPS on a mast above it."
+  },
+  {
+   "at": 0.66,
+   "title": "Payload bay",
+   "text": "A cage holds the package. The trapdoor opens and the winch lowers it."
+  },
+  {
+   "at": 0.9,
+   "title": "Every part",
+   "text": "The whole aircraft, laid out."
+  }
+ ]
+}

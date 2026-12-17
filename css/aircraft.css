@@ -56,3 +56,6 @@
 .lineup .lu-munin img { object-position: 53% 50%; }
 /* exploded view: soft light behind dark parts */
 .explode .stage { background: radial-gradient(ellipse 62% 70% at 50% 48%, #8fa295, #46604f 48%, #08100d 92%); }
+.explode h2 { font-size: clamp(1.7rem, 2.8vw, 2.5rem); }
+.explode ol { width: min(17rem, 80vw); }
+.scrub { bottom: 4rem; } .explode ol { bottom: 8.5rem; }

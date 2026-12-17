@@ -15,7 +15,7 @@
 </head>
 <body>
 <main>
-<section class="lineup"><h1 class="load-in">Aircraft</h1><div class="row"><a class="lu-shadowfax" href="#shadowfax"><img src="img/three_quarter_d.webp" srcset="img/three_quarter_m.webp 960w, img/three_quarter_d.webp 1920w" sizes="(max-width: 860px) 100vw, 34vw" alt="Render of Shadowfax" fetchpriority="high" decoding="async"><span><b>Shadowfax</b>2025</span></a><a class="lu-osiris" href="#osiris"><img src="img/osiris_ground_d.webp" srcset="img/osiris_ground_m.webp 960w, img/osiris_ground_d.webp 1024w" sizes="(max-width: 860px) 100vw, 34vw" alt="Osiris flying past a hangar at Mojave" fetchpriority="high" decoding="async"><span><b>Osiris</b>2026</span></a><a class="lu-munin" href="#munin"><img src="img/munin_runway_d.webp" srcset="img/munin_runway_m.webp 960w, img/munin_runway_d.webp 1920w" sizes="(max-width: 860px) 100vw, 34vw" alt="Munin on a runway in front of green hills" fetchpriority="high" decoding="async"><span><b>Munin</b>2027</span></a></div></section>
+<section class="lineup"><img class="line-bg" src="img/lineup_d.webp" alt="Render of Shadowfax, Osiris and Munin side by side in a dark hangar" width="2880" height="1620"><h1 class="load-in">Aircraft</h1><div class="row"><a class="lu-shadowfax" href="#shadowfax"><img src="img/lineup_shadowfax.webp" alt="Render of Shadowfax" loading="lazy" decoding="async"><span><b>Shadowfax</b>2025</span></a><a class="lu-osiris" href="#osiris"><img src="img/lineup_osiris.webp" alt="Render of Osiris" loading="lazy" decoding="async"><span><b>Osiris</b>2026</span></a><a class="lu-munin" href="#munin"><img src="img/lineup_munin.webp" alt="Render of Munin" loading="lazy" decoding="async"><span><b>Munin</b>2027</span></a></div></section>
 <section class="block ac" id="shadowfax"><div class="wrap">
     <div class="ac-head rise" data-reveal><div><p class="ac-year">2025</p><h2>Shadowfax</h2></div><div><p>Built to find a target and deliver a package on its own. Third in mission demonstration and design at C-UASC 2025.</p><a class="btn" href="shadowfax.html">More about Shadowfax</a></div></div>
     <div class="bd bd-shadowfax" data-bd data-reveal>
@@ -39,6 +39,12 @@
     <div class="stats"><div class="stat"><b>24 in</b><span>props, on 155KV motors and 12S power</span></div><div class="stat"><b>12 kg</b><span>estimated all-up, including a 2 kg payload system</span></div><div class="stat"><b>40 min</b><span>calculated ideal hover time</span></div></div>
     <div class="duo"><div class="media still" data-reveal><img src="img/osiris_drop_d.webp" srcset="img/osiris_drop_m.webp 960w, img/osiris_drop_d.webp 1024w" sizes="(max-width: 860px) 100vw, 50vw" alt="Osiris releasing a payload against a blue sky" loading="lazy" decoding="async"></div><div class="media still" data-reveal><video class="clip" poster="img/osiris_takeoff_poster.webp" muted loop playsinline preload="none" aria-label="Osiris taking off from its landing pad at Mojave"><source src="video/osiris_takeoff.mp4" type="video/mp4"></video></div></div>
 </div></section>
+<section class="explode" data-explode="media/explode/osiris/" data-count="90" aria-label="Osiris exploded view">
+  <div class="stage"><img class="poster" src="media/explode/osiris/d/0000.webp" alt="Render of Osiris, fully assembled" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas>
+    <div class="wrap"><h2>Inside Osiris</h2><ol><li data-at="0.0"><b>Assembled</b><span>Ready to fly.</span></li><li data-at="0.08"><b>Motors and props</b><span>24-inch props on 155KV motors. Each motor and its speed controller is one unit.</span></li><li data-at="0.28"><b>Arms</b><span>The arms come off for transport and repair.</span></li><li data-at="0.45"><b>Batteries</b><span>Two lithium-ion packs on quick-release rails.</span></li><li data-at="0.64"><b>Body</b><span>Plates and housing around the center frame.</span></li><li data-at="0.9"><b>Every part</b><span>The whole aircraft, laid out.</span></li></ol>
+    <label class="scrub"><span>Pull it apart</span><input type="range" min="0" max="1000" value="0" aria-label="Explode Osiris"></label></div>
+  </div>
+</section>
 <section class="block ac" id="munin"><div class="wrap">
     <div class="ac-head rise" data-reveal><div><p class="ac-year">2027</p><h2>Munin</h2></div><div><p>Our newest aircraft. It first flew in December 2026 and competes next.</p><a class="btn" href="munin.html">More about Munin</a></div></div>
     <div class="bd bd-munin" data-bd data-reveal>
@@ -47,6 +53,12 @@
     </div>
     <div class="media still cine" data-reveal><video class="clip" poster="img/munin_flyby_poster.webp" muted loop playsinline preload="none" aria-label="Munin taking off and flying past over a runway"><source src="video/munin_flyby.mp4" type="video/mp4"></video></div>
 </div></section>
+<section class="explode" data-explode="media/explode/munin/" data-count="90" aria-label="Munin exploded view">
+  <div class="stage"><img class="poster" src="media/explode/munin/d/0000.webp" alt="Render of Munin, fully assembled" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas>
+    <div class="wrap"><h2>Inside Munin</h2><ol><li data-at="0.0"><b>Assembled</b><span>Ready to fly.</span></li><li data-at="0.08"><b>Motors and props</b><span>The motors hang under the arms, so the props push from below.</span></li><li data-at="0.3"><b>Arms</b><span>Four carbon-fibre tubes plug into the body.</span></li><li data-at="0.5"><b>Body</b><span>The lid lifts off to reach the power board.</span></li><li data-at="0.68"><b>Landing gear</b><span>Two tall carbon-fibre legs.</span></li><li data-at="0.9"><b>Every part</b><span>The whole aircraft, laid out.</span></li></ol>
+    <label class="scrub"><span>Pull it apart</span><input type="range" min="0" max="1000" value="0" aria-label="Explode Munin"></label></div>
+  </div>
+</section>
 </main>
 <script src="js/club.js"></script>
 <script src="js/aircraft.js"></script>

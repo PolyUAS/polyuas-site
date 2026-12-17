@@ -1,15 +1,22 @@
 /* aircraft pages: lineup, numbered breakdowns, clips, exploded views */
 .ac-year { color: var(--poly-canyon); font-weight: 600; }
-.lineup { padding-top: 6.5rem; }
-.lineup h1 { padding: 0 var(--pad) 1.6rem; font-size: clamp(2.6rem, 6vw, 5.2rem); font-weight: 700; line-height: 1; }
-.lineup .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; height: calc(100vh - 14rem); min-height: 24rem; max-height: 52rem; }
-.lineup a { position: relative; overflow: hidden; text-decoration: none; background: #0c1813; }
-.lineup img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
-.lineup .lu-osiris img { object-position: 52% 50%; } .lineup .lu-munin img { object-position: 48% 50%; }
-.lineup a:hover img { transform: scale(1.04); }
-.lineup span { position: absolute; inset: auto 0 0; padding: 5rem 1.6rem 1.4rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; background: linear-gradient(to top, rgba(8, 16, 13, .92), transparent); }
+.lineup { position: relative; aspect-ratio: 2 / 1; min-height: 30rem; overflow: hidden; background: #111; }
+.lineup .line-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.lineup h1 { position: absolute; left: var(--pad); top: 7rem; font-size: clamp(2.6rem, 6vw, 5.2rem); font-weight: 700; line-height: 1; }
+.lineup a { position: absolute; bottom: 0; width: 30%; height: 60%; transform: translateX(-50%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2.2rem; text-decoration: none; }
+.lineup .lu-shadowfax { left: 21.5%; } .lineup .lu-osiris { left: 53%; } .lineup .lu-munin { left: 82.5%; }
+.lineup a img { display: none; }
+.lineup span { display: flex; gap: .8rem; align-items: baseline; border-bottom: 2px solid transparent; transition: border-color .25s; }
+.lineup a:hover span { border-color: var(--poly-canyon); }
 .lineup b { font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 700; }
-.lineup a:focus-visible, .bp:focus-visible { outline: 3px solid var(--poly-canyon); outline-offset: 3px; }
+@media (max-width: 860px) {
+  .lineup { aspect-ratio: auto; min-height: 0; height: auto; padding-top: 6.5rem; } .lineup .line-bg { display: none; }
+  .lineup h1 { position: static; padding: 0 var(--pad) 1.2rem; }
+  .lineup .row { display: grid; gap: 3px; }
+  .lineup .row a { position: relative; left: 0; width: 100%; height: auto; transform: none; display: block; padding: 0; }
+  .lineup a img { display: block; width: 100%; height: auto; }
+  .lineup span { position: absolute; left: var(--pad); right: var(--pad); bottom: .8rem; justify-content: space-between; }
+}
 .ac { scroll-margin-top: 3rem; }
 .ac-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 5vw, 5rem); align-items: end; margin-bottom: 3rem; }
 .ac-head h2 { font-size: clamp(2.8rem, 7vw, 6rem); line-height: 1; }
@@ -46,14 +53,12 @@
 .scrub { position: absolute; left: var(--pad); right: var(--pad); bottom: 2.5rem; display: flex; gap: 1.2rem; align-items: center; pointer-events: auto; font-weight: 600; }
 .scrub input { flex: 1; min-width: 0; height: 2.4rem; accent-color: var(--poly-canyon); cursor: grab; }
 @media (max-width: 860px) {
-  .lineup .row { grid-template-columns: 1fr; height: auto; max-height: none; } .lineup a { aspect-ratio: 16 / 10; }
   .ac-head { grid-template-columns: 1fr; } .bd ol { grid-template-columns: 1fr; } .duo, .mosaic { grid-template-columns: 1fr; }
   .bd figure { margin: 0 calc(var(--pad) * -1); } .bp { width: 1.7rem; height: 1.7rem; margin: -.85rem 0 0 -.85rem; font-size: .85rem; }
   .explode ol { bottom: 7rem; } .scrub { bottom: 1.6rem; } .scrub span { white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { .explode { height: auto; } .explode .stage { position: relative; } .lineup img, .bp { transition: none; } }
 .cap figcaption { color: var(--ink-2); margin-top: .7rem; }
-.lineup .lu-munin img { object-position: 53% 50%; }
 /* exploded view: soft light behind dark parts */
 .explode .stage { background: radial-gradient(ellipse 62% 70% at 50% 48%, #8fa295, #46604f 48%, #08100d 92%); }
 .explode h2 { font-size: clamp(1.7rem, 2.8vw, 2.5rem); }

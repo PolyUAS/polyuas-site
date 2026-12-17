@@ -1,0 +1,35 @@
+{
+ "count": 90,
+ "captions": [
+  {
+   "at": 0.0,
+   "title": "Assembled",
+   "text": "Ready to fly."
+  },
+  {
+   "at": 0.08,
+   "title": "Motors and props",
+   "text": "The motors hang under the arms, so the props push from below."
+  },
+  {
+   "at": 0.3,
+   "title": "Arms",
+   "text": "Four carbon-fibre tubes plug into the body."
+  },
+  {
+   "at": 0.5,
+   "title": "Body",
+   "text": "The lid lifts off to reach the power board."
+  },
+  {
+   "at": 0.68,
+   "title": "Landing gear",
+   "text": "Two tall carbon-fibre legs."
+  },
+  {
+   "at": 0.9,
+   "title": "Every part",
+   "text": "The whole aircraft, laid out."
+  }
+ ]
+}

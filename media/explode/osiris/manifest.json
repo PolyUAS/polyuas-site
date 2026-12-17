@@ -1,0 +1,35 @@
+{
+ "count": 90,
+ "captions": [
+  {
+   "at": 0.0,
+   "title": "Assembled",
+   "text": "Ready to fly."
+  },
+  {
+   "at": 0.08,
+   "title": "Motors and props",
+   "text": "24-inch props on 155KV motors. Each motor and its speed controller is one unit."
+  },
+  {
+   "at": 0.28,
+   "title": "Arms",
+   "text": "The arms come off for transport and repair."
+  },
+  {
+   "at": 0.45,
+   "title": "Batteries",
+   "text": "Two lithium-ion packs on quick-release rails."
+  },
+  {
+   "at": 0.64,
+   "title": "Body",
+   "text": "Plates and housing around the center frame."
+  },
+  {
+   "at": 0.9,
+   "title": "Every part",
+   "text": "The whole aircraft, laid out."
+  }
+ ]
+}

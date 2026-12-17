@@ -1,0 +1,22 @@
+// The one place for links, nav and form endpoints. Pages read window.CLUB.
+window.CLUB = {
+  draft: true,
+  draftText: "Preview. Not the live site yet.",
+  name: "Poly UAS",
+  nav: [
+    { href: "index.html", label: "Home" },
+    { href: "competitions.html", label: "Competitions" },
+    { href: "aircraft.html", label: "Aircraft", also: ["shadowfax.html", "osiris.html", "munin.html"] },
+    { href: "team.html", label: "Team" },
+    { href: "sponsorship.html", label: "Sponsorship" },
+  ],
+  // Cal Poly Giving page for the club. Empty = the Donate button shows "link coming" (draft only).
+  donate: "https://giving.calpoly.edu/college-of-engineering?desid=5520&desname=Cal%20Poly%20Unmanned%20Aircraft%20Systems%20%28PolyUAS%29&appealid=2460&campaignid=87",
+  slack: "https://join.slack.com/t/poly-uas/shared_invite/zt-2rfqswxaa-qBpjd01fbF4N4KyBrEyIVA",
+  social: [
+    { href: "https://www.instagram.com/calpolyuas", label: "Instagram" },
+    { href: "https://www.linkedin.com/company/poly-uas", label: "LinkedIn" },
+  ],
+  // Form endpoints. Empty = not connected yet (the form says so instead of sending).
+  forms: { contact: "", partner: "" },
+};

@@ -1,0 +1,12 @@
+/* reticle cursor follower (js/cursor.js) */
+.reticle { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; width: 0; height: 0; opacity: 0; transition: opacity .3s; }
+.reticle.on { opacity: 1; }
+.reticle i { position: absolute; width: 7px; height: 7px; border: 1.5px solid #F2C75C; --d: 14px;
+  transition: transform .28s cubic-bezier(.2, .7, .1, 1), border-color .2s; }
+.reticle i:nth-child(1) { border-width: 1.5px 0 0 1.5px; transform: translate(calc(-1 * var(--d) - 4px), calc(-1 * var(--d) - 4px)); }
+.reticle i:nth-child(2) { border-width: 1.5px 1.5px 0 0; transform: translate(calc(var(--d) - 3px), calc(-1 * var(--d) - 4px)); }
+.reticle i:nth-child(3) { border-width: 0 0 1.5px 1.5px; transform: translate(calc(-1 * var(--d) - 4px), calc(var(--d) - 3px)); }
+.reticle i:nth-child(4) { border-width: 0 1.5px 1.5px 0; transform: translate(calc(var(--d) - 3px), calc(var(--d) - 3px)); }
+.reticle.lock i { --d: 9px; border-color: #BD8B13; }
+.reticle.wide i { --d: 26px; }
+.reticle.press i { --d: 6px; }

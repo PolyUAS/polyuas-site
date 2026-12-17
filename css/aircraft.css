@@ -1,0 +1,58 @@
+/* aircraft pages: lineup, numbered breakdowns, clips, exploded views */
+.ac-year { color: var(--poly-canyon); font-weight: 600; }
+.lineup { padding-top: 6.5rem; }
+.lineup h1 { padding: 0 var(--pad) 1.6rem; font-size: clamp(2.6rem, 6vw, 5.2rem); font-weight: 700; line-height: 1; }
+.lineup .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; height: calc(100vh - 14rem); min-height: 24rem; max-height: 52rem; }
+.lineup a { position: relative; overflow: hidden; text-decoration: none; background: #0c1813; }
+.lineup img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.lineup .lu-osiris img { object-position: 52% 50%; } .lineup .lu-munin img { object-position: 48% 50%; }
+.lineup a:hover img { transform: scale(1.04); }
+.lineup span { position: absolute; inset: auto 0 0; padding: 5rem 1.6rem 1.4rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; background: linear-gradient(to top, rgba(8, 16, 13, .92), transparent); }
+.lineup b { font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 700; }
+.lineup a:focus-visible, .bp:focus-visible { outline: 3px solid var(--poly-canyon); outline-offset: 3px; }
+.ac { scroll-margin-top: 3rem; }
+.ac-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 5vw, 5rem); align-items: end; margin-bottom: 3rem; }
+.ac-head h2 { font-size: clamp(2.8rem, 7vw, 6rem); line-height: 1; }
+.ac-head p:not(.ac-year) { max-width: 34rem; margin-bottom: 1.4rem; color: var(--ink-2); }
+.bd { margin-top: 2rem; }
+.bd figure { position: relative; }
+.bd figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bd-osiris figure { background: radial-gradient(ellipse 60% 75% at 52% 45%, #a9b8ad, #5d7568 48%, rgba(18, 35, 27, 0) 100%); }
+.bd-osiris figure img { object-fit: contain; }
+.bp { position: absolute; left: var(--x); top: var(--y); width: 2rem; height: 2rem; margin: -1rem 0 0 -1rem; border-radius: 50%; border: 2px solid #08100d; background: var(--poly-canyon); color: #08100d; font: 700 .95rem/1 var(--font); cursor: pointer; transition: transform .25s var(--ease), box-shadow .25s; }
+.bp::after { content: ""; position: absolute; inset: -.5rem; }
+.bp.on, .bp:hover { transform: scale(1.25); box-shadow: 0 0 0 .4rem rgba(242, 199, 92, .3); }
+.bd ol { list-style: none; counter-reset: n; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; margin-top: 1.5rem; }
+.bd li { counter-increment: n; position: relative; padding: 1.2rem 0 1.2rem 2.6rem; border-top: 1px solid var(--line); transition: border-color .25s; }
+.bd li::before { content: counter(n); position: absolute; left: 0; top: 1.15rem; font-weight: 700; font-size: 1.15rem; color: var(--poly-canyon); }
+.bd li.on { border-color: var(--poly-canyon); }
+.bd li b { display: block; font-weight: 700; } .bd li span { color: var(--ink-2); }
+.media.still { clip-path: none; } .media.still img, .media .clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: none; }
+.duo, .mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; }
+.duo .media, .mosaic .media { aspect-ratio: 3 / 2; } .mosaic .full { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+.cine { aspect-ratio: 16 / 9; margin-top: 3rem; }
+.hero.cut { height: auto; min-height: 0; overflow: visible; display: block; background: radial-gradient(ellipse 75% 62% at 55% 62%, #9fb0a4, #4a6356 45%, #08100d 88%); }
+.hero.cut::after { display: none; } .hero.cut .wrap { padding-top: 8.5rem; padding-bottom: 4rem; opacity: 1; }
+.hero.cut img { position: static; height: auto; object-fit: contain; transform: none; margin-top: 1rem; }
+.photo-hero img { object-position: 48% 40%; }
+/* exploded view: a tall section, its stage sticks while you scroll through the frames */
+.explode { height: 320vh; position: relative; }
+.explode .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #08100d; }
+.explode .poster, .explode canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.explode .stage > .wrap { position: absolute; inset: 0; pointer-events: none; padding-top: 6rem; }
+.explode ol { list-style: none; position: absolute; left: var(--pad); bottom: 8rem; width: min(22rem, 80vw); display: grid; }
+.explode li { grid-area: 1 / 1; opacity: 0; transition: opacity .35s; align-self: end; } .explode li.on { opacity: 1; }
+.explode li b { display: block; font-size: 1.4rem; font-weight: 700; } .explode li span { color: var(--ink-2); }
+.scrub { position: absolute; left: var(--pad); right: var(--pad); bottom: 2.5rem; display: flex; gap: 1.2rem; align-items: center; pointer-events: auto; font-weight: 600; }
+.scrub input { flex: 1; min-width: 0; height: 2.4rem; accent-color: var(--poly-canyon); cursor: grab; }
+@media (max-width: 860px) {
+  .lineup .row { grid-template-columns: 1fr; height: auto; max-height: none; } .lineup a { aspect-ratio: 16 / 10; }
+  .ac-head { grid-template-columns: 1fr; } .bd ol { grid-template-columns: 1fr; } .duo, .mosaic { grid-template-columns: 1fr; }
+  .bd figure { margin: 0 calc(var(--pad) * -1); } .bp { width: 1.7rem; height: 1.7rem; margin: -.85rem 0 0 -.85rem; font-size: .85rem; }
+  .explode ol { bottom: 7rem; } .scrub { bottom: 1.6rem; } .scrub span { white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .explode { height: auto; } .explode .stage { position: relative; } .lineup img, .bp { transition: none; } }
+.cap figcaption { color: var(--ink-2); margin-top: .7rem; }
+.lineup .lu-munin img { object-position: 53% 50%; }
+/* exploded view: soft light behind dark parts */
+.explode .stage { background: radial-gradient(ellipse 62% 70% at 50% 48%, #8fa295, #46604f 48%, #08100d 92%); }

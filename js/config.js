@@ -17,6 +17,7 @@ window.CLUB = {
     { href: "https://www.instagram.com/calpolyuas", label: "Instagram" },
     { href: "https://www.linkedin.com/company/poly-uas", label: "LinkedIn" },
   ],
-  // Form endpoints. Empty = not connected yet (the form says so instead of sending).
+  email: "polyuas@calpoly.edu",
+  // Form endpoints. Empty = the form opens a filled-in email to the address above.
   forms: { contact: "", partner: "" },
 };

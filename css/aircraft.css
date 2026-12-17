@@ -1,6 +1,6 @@
 /* aircraft pages: lineup, numbered breakdowns, clips, exploded views */
 .ac-year { color: var(--poly-canyon); font-weight: 600; }
-.lineup { position: relative; aspect-ratio: 2 / 1; min-height: 30rem; overflow: hidden; background: #111; }
+.lineup { position: relative; aspect-ratio: 2.25 / 1; min-height: 30rem; overflow: hidden; background: #111; }
 .lineup .line-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 .lineup h1 { position: absolute; left: var(--pad); top: 7rem; font-size: clamp(2.6rem, 6vw, 5.2rem); font-weight: 700; line-height: 1; }
 .lineup a { position: absolute; bottom: 0; width: 30%; height: 60%; transform: translateX(-50%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2.2rem; text-decoration: none; }
@@ -14,7 +14,7 @@
   .lineup h1 { position: static; padding: 0 var(--pad) 1.2rem; }
   .lineup .row { display: grid; gap: 3px; }
   .lineup .row a { position: relative; left: 0; width: 100%; height: auto; transform: none; display: block; padding: 0; }
-  .lineup a img { display: block; width: 100%; height: auto; }
+  .lineup a img { display: block; width: 100%; height: 15.5rem; object-fit: contain; padding: 1.2rem 1.2rem 3.4rem; background: radial-gradient(ellipse 62% 60% at 50% 42%, #7f9487, #3b5344 50%, rgba(8, 16, 13, 0) 100%), #08100d; }
   .lineup span { position: absolute; left: var(--pad); right: var(--pad); bottom: .8rem; justify-content: space-between; }
 }
 .ac { scroll-margin-top: 3rem; }
@@ -42,25 +42,36 @@
 .hero.cut::after { display: none; } .hero.cut .wrap { padding-top: 8.5rem; padding-bottom: 4rem; opacity: 1; }
 .hero.cut img { position: static; height: auto; object-fit: contain; transform: none; margin-top: 1rem; }
 .photo-hero img { object-position: 48% 40%; }
-/* exploded view: a tall section, its stage sticks while you scroll through the frames */
-.explode { height: 320vh; position: relative; }
-.explode .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #08100d; }
-.explode .poster, .explode canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.explode .stage > .wrap { position: absolute; inset: 0; pointer-events: none; padding-top: 6rem; }
-.explode ol { list-style: none; position: absolute; left: var(--pad); bottom: 8rem; width: min(22rem, 80vw); display: grid; }
-.explode li { grid-area: 1 / 1; opacity: 0; transition: opacity .35s; align-self: end; } .explode li.on { opacity: 1; }
-.explode li b { display: block; font-size: 1.4rem; font-weight: 700; } .explode li span { color: var(--ink-2); }
-.scrub { position: absolute; left: var(--pad); right: var(--pad); bottom: 2.5rem; display: flex; gap: 1.2rem; align-items: center; pointer-events: auto; font-weight: 600; }
-.scrub input { flex: 1; min-width: 0; height: 2.4rem; accent-color: var(--poly-canyon); cursor: grab; }
 @media (max-width: 860px) {
   .ac-head { grid-template-columns: 1fr; } .bd ol { grid-template-columns: 1fr; } .duo, .mosaic { grid-template-columns: 1fr; }
   .bd figure { margin: 0 calc(var(--pad) * -1); } .bp { width: 1.7rem; height: 1.7rem; margin: -.85rem 0 0 -.85rem; font-size: .85rem; }
-  .explode ol { bottom: 7rem; } .scrub { bottom: 1.6rem; } .scrub span { white-space: nowrap; }
 }
-@media (prefers-reduced-motion: reduce) { .explode { height: auto; } .explode .stage { position: relative; } .lineup img, .bp { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .lineup img, .bp { transition: none; } }
 .cap figcaption { color: var(--ink-2); margin-top: .7rem; }
-/* exploded view: soft light behind dark parts */
-.explode .stage { background: radial-gradient(ellipse 62% 70% at 50% 48%, #8fa295, #46604f 48%, #08100d 92%); }
-.explode h2 { font-size: clamp(1.7rem, 2.8vw, 2.5rem); }
-.explode ol { width: min(17rem, 80vw); }
-.scrub { bottom: 4rem; } .explode ol { bottom: 8.5rem; }
+/* exploded view: a tall section whose stage sticks while the aircraft comes apart */
+.explode { height: 300vh; position: relative; }
+.explode .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(ellipse 46% 56% at 62% 50%, #8fa295, #46604f 46%, rgba(8, 16, 13, 0) 100%), #08100d; }
+.explode canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.explode .stage > .wrap { position: absolute; inset: 0; width: auto; max-width: none; margin: 0; padding: 0 var(--pad); pointer-events: none; }
+.explode h2 { position: absolute; top: 7.5rem; font-size: clamp(1.8rem, 2.8vw, 2.6rem); }
+.explode ol { list-style: none; position: absolute; left: var(--pad); bottom: 8rem; width: min(21%, 18rem); }
+.explode li { border-top: 1px solid rgba(255, 255, 255, .14); }
+.explode li button { display: block; width: 100%; min-height: 2.75rem; padding: .5rem 0; border: 0; background: none; color: var(--ink-2); font: 600 1.05rem/1.3 var(--font); text-align: left; cursor: pointer; pointer-events: auto; transition: color .25s; }
+.explode li button:hover, .explode li.on button { color: var(--ink); } .explode li.on { border-color: var(--poly-canyon); }
+.explode li > span { display: grid; grid-template-rows: 0fr; opacity: 0; color: var(--ink-2); transition: grid-template-rows .45s var(--ease), opacity .35s; }
+.explode li > span > i { overflow: hidden; font-style: normal; } .explode li.on > span { grid-template-rows: 1fr; opacity: 1; }
+.explode li.on > span > i { padding-bottom: .9rem; }
+.scrub { position: absolute; left: var(--pad); right: var(--pad); bottom: 3.6rem; pointer-events: auto; }
+.scrub span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.scrub input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 2.75rem; margin: 0; background: linear-gradient(to right, var(--poly-canyon) calc(var(--v, 0) * 100%), rgba(255, 255, 255, .22) 0) center / 100% 2px no-repeat; cursor: grab; }
+.scrub input:active { cursor: grabbing; }
+.scrub input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 0; background: var(--poly-canyon); }
+.scrub input::-moz-range-thumb { width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 0; background: var(--poly-canyon); }
+.explode button:focus-visible, .scrub input:focus-visible { outline: 3px solid var(--poly-canyon); outline-offset: 3px; }
+@media (max-width: 860px) {
+  .explode { height: 260vh; } .explode .stage { background: radial-gradient(ellipse 85% 40% at 50% 46%, #8fa295, #46604f 46%, rgba(8, 16, 13, 0) 100%), #08100d; }
+  .explode h2 { top: 6rem; }
+  .explode ol { display: grid; width: auto; right: var(--pad); bottom: 6.6rem; } .explode li { grid-area: 1 / 1; align-self: end; border: 0; opacity: 0; transition: opacity .3s; } .explode li.on { opacity: 1; }
+  .explode li button { min-height: 0; padding: 0 0 .2rem; font-size: 1.35rem; pointer-events: none; } .explode li > span { grid-template-rows: 1fr; } .explode li.on > span > i { padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .explode { height: auto; } .explode .stage { position: relative; } .explode li, .explode li > span { transition: none; } }

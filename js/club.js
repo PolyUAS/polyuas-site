@@ -20,7 +20,7 @@
   foot.className = "site-foot";
   foot.innerHTML = `<div>© ${new Date().getFullYear()} Poly UAS · Cal Poly San Luis Obispo</div>
     <ul class="social">${C.social.map((s) => `<li><a href="${s.href}" target="_blank" rel="noopener">${s.label}</a></li>`).join("")}
-    <li><a href="${C.slack}" target="_blank" rel="noopener">Slack</a></li></ul>`;
+    <li><a href="${C.slack}" target="_blank" rel="noopener">Slack</a></li><li><a href="mailto:${C.email}">Email</a></li></ul>`;
   document.body.append(foot);
   if (C.draft) { const d = document.createElement("div"); d.className = "draft"; d.dataset.draft = ""; d.textContent = C.draftText; document.body.append(d); }
   document.querySelectorAll("[data-slack]").forEach((a) => (a.href = C.slack));
@@ -72,7 +72,11 @@
       if (f.querySelector(".hp input").value) return; // bot
       if (!f.checkValidity()) { f.reportValidity(); return; }
       const url = C.forms[f.dataset.form];
-      if (!url) { status.className = "status err"; status.textContent = "This draft form is not connected yet. Nothing was sent."; return; }
+if (!url) { // no form service: write the email for them, they press send
+        const v = Object.fromEntries(new FormData(f)), body = `Name: ${v.name}\nEmail: ${v.email}\n${v.phone ? `Phone: ${v.phone}\n` : ""}\n${v.message || ""}`;
+        location.href = `mailto:${C.email}?subject=${encodeURIComponent("Sponsorship: " + v.name)}&body=${encodeURIComponent(body)}`;
+        status.className = "status"; status.innerHTML = `Your email app should open with this filled in. Press send there. If nothing opens, write to <a href="mailto:${C.email}">${C.email}</a>.`; return;
+      }
       status.className = "status"; status.textContent = "Sending…";
       try {
         const r = await fetch(url, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } });

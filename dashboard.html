@@ -69,7 +69,7 @@ svg { display: block; width: 100%; height: 220px; overflow: visible; }
 
   <form id="login" class="glass" hidden>
     <input id="site" type="hidden" value="polyuas">
-    <label for="key">Key</label><input id="key" type="password" autocomplete="off" spellcheck="false">
+    <label for="key">Access key</label><input id="key" type="password" autocomplete="off" spellcheck="false">
     <button>Continue</button>
     <div class="err" id="err"></div>
   </form>
@@ -199,7 +199,19 @@ svg { display: block; width: 100%; height: 220px; overflow: visible; }
       languages: L([["English", 1580], ["Spanish", 40], ["Hindi", 22]]) }];
   }
 
-  $("#login").addEventListener("submit", (e) => { e.preventDefault(); cfg = { site: $("#site").value.trim(), key: $("#key").value.trim() }; if (!cfg.site || !cfg.key) return; localStorage.setItem("pu-gc", JSON.stringify(cfg)); load(); });
+  // The read-only GoatCounter key, sealed with the club's access key (AES-GCM, PBKDF2). The access key opens it; a raw API key still works too.
+  const SEALED = null;
+  const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+  async function unseal(pass) {
+    if (!SEALED) return null;
+    try {
+      const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+      const k = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(SEALED.salt), iterations: SEALED.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(SEALED.iv) }, k, b64(SEALED.ct)));
+    } catch (_) { return null; }
+  }
+  $("#login").addEventListener("submit", async (e) => { e.preventDefault(); const typed = $("#key").value.trim(); if (!typed) return;
+    cfg = { site: $("#site").value.trim(), key: (await unseal(typed.toLowerCase())) || typed }; localStorage.setItem("pu-gc", JSON.stringify(cfg)); load(); });
   $("#logout").addEventListener("click", () => { localStorage.removeItem("pu-gc"); cfg = null; showLogin(); });
   document.querySelectorAll(".range button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll(".range button").forEach((x) => x.setAttribute("aria-pressed", x === b)); days = +b.dataset.d; load(); }));

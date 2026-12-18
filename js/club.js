@@ -20,7 +20,7 @@
   foot.className = "site-foot";
   foot.innerHTML = `<div>© ${new Date().getFullYear()} Poly UAS · Cal Poly San Luis Obispo</div>
     <ul class="social">${C.social.map((s) => `<li><a href="${s.href}" target="_blank" rel="noopener">${s.label}</a></li>`).join("")}
-    <li><a href="${C.slack}" target="_blank" rel="noopener">Slack</a></li><li><a href="mailto:${C.email}">Email</a></li></ul>`;
+    <li><a href="${C.slack}" target="_blank" rel="noopener">Slack</a></li><li><a href="mailto:${C.email}">Email</a></li></ul>${C.analytics ? '<p class="privacy">We count visits anonymously: no cookies, no personal data.</p>' : ""}`;
   document.body.append(foot);
   if (C.draft) { const d = document.createElement("div"); d.className = "draft"; d.dataset.draft = ""; d.textContent = C.draftText; document.body.append(d); }
   document.querySelectorAll("[data-slack]").forEach((a) => (a.href = C.slack));
@@ -85,4 +85,31 @@ if (!url) { // no form service: write the email for them, they press send
       } catch (err) { status.className = "status err"; status.textContent = "Sorry, that didn't send. Please try again or reach us on Slack."; }
     });
   });
+})();
+
+/* Analytics (GoatCounter): page views, plus a few events. No cookies, no personal data, nothing sent if analytics is empty. */
+(() => {
+  const code = window.CLUB.analytics; if (!code || location.protocol === "file:") return;
+  const s = document.createElement("script"); s.async = true; s.src = "https://gc.zgo.at/count.js"; s.dataset.goatcounter = `https://${code}.goatcounter.com/count`; document.head.append(s);
+  const page = location.pathname.split("/").pop() || "index.html";
+  const send = (name, title) => { const gc = window.goatcounter; if (gc && gc.count) gc.count({ path: name, title: title || name, event: true }); };
+  // clicks: donate, sponsor email, Slack, socials, other sites
+  addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    const h = a.getAttribute("href");
+    if (a.hasAttribute("data-donate")) send("click-donate", `Donate from ${page}`);
+    else if (h.startsWith("mailto:")) send(h.includes("subject=Sponsoring") ? "click-sponsor-email" : "click-email", `Email from ${page}`);
+    else if (/^https?:/.test(h) && !h.includes(location.host)) send("out-" + new URL(h).hostname.replace(/^www\./, ""), `Out from ${page}`);
+  }, { passive: true });
+  // how far down each page people get (25/50/75/100 %)
+  const hit = new Set();
+  addEventListener("scroll", () => {
+    const d = document.documentElement, p = (scrollY + innerHeight) / d.scrollHeight;
+    for (const m of [25, 50, 75, 100]) if (p * 100 >= m - 1 && !hit.has(m)) { hit.add(m); send(`scroll-${page.replace(".html", "")}-${m}`, `Scrolled ${m}% of ${page}`); }
+  }, { passive: true });
+  // time on page, sent once when the tab is hidden, rounded to a bucket
+  let sent = false; const t0 = performance.now();
+  addEventListener("visibilitychange", () => { if (sent || document.visibilityState !== "hidden") return; sent = true;
+    const s = (performance.now() - t0) / 1000, b = s < 10 ? "0-10s" : s < 30 ? "10-30s" : s < 60 ? "30-60s" : s < 180 ? "1-3min" : "3min+";
+    send(`time-${page.replace(".html", "")}-${b}`, `Time on ${page}: ${b}`); });
 })();

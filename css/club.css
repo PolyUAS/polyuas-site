@@ -471,3 +471,8 @@ h2 { font-weight: 700; letter-spacing: -.015em; line-height: 1.12; text-wrap: ba
   .nav .has-sub { position: static; }
   .nav .sub { position: absolute; top: 100%; left: 0; right: 0; }
 }
+/* phones: hero photos start below the two-row header, so no one's head is under it */
+@media (max-width: 860px) {
+  .hero.field, .hero.below > img { margin-top: 7.1rem; }
+  .hero.field img { aspect-ratio: 3 / 2; object-position: 50% 50%; }
+}

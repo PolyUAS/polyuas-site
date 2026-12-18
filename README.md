@@ -55,7 +55,8 @@ The site code sits in `js/config.js` as `analytics: "polyuas"`. Leaving it empty
 
 ## Domain
 
-- The domain is polyuas.org, registered at Squarespace Domains and paid through July 2028. Renew it there.
+- The domain is polyuas.org, registered at Squarespace Domains and paid through July 2028.
+- **Before it renews, move it to a cheaper registrar in a club-owned account.** Cloudflare Registrar sells .org at cost, about $11 a year (checked October 2026). Squarespace charges more; its renewal price is shown under Billing. To move it: unlock the domain and get the transfer code in Squarespace, start the transfer at Cloudflare, then copy the DNS records below into Cloudflare's DNS, which it requires. Do this a month or more before the July 2028 renewal date.
 - DNS at Squarespace: four `A` records on `@` pointing to 185.199.108.153, .109.153, .110.153 and .111.153, plus a `CNAME` from `www` to `polyuas.github.io`. Leave the Email Security records alone.
 - The `CNAME` file in this repo must contain `polyuas.org`.
 - In repo Settings › Pages the custom domain is polyuas.org and **Enforce HTTPS** is on. Changing these needs an org admin.

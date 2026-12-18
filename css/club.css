@@ -443,4 +443,4 @@ h2 { font-weight: 700; letter-spacing: -.015em; line-height: 1.12; text-wrap: ba
 .hero.photo .shot { height: min(90vh, 70vw); }
 .hero.photo .shot img { object-position: 50% 92%; }
 @media (max-width: 860px) { .hero.photo .shot { height: auto; aspect-ratio: 5 / 4; margin-top: 7.1rem; } .hero.photo .shot img { object-position: 50% 100%; } }
-#y2024 .gallery .media:last-child { grid-column: 1 / -1; aspect-ratio: 2.2 / 1; } #y2024 .gallery .media:last-child img { object-position: 50% 45%; } @media (max-width: 860px) { #y2024 .gallery .media:last-child { aspect-ratio: 4 / 3; } }
+#y2024 .gallery .media { aspect-ratio: 4 / 3; } #y2024 .gallery .media:last-child { grid-column: auto; } #y2024 .gallery .media img { object-position: 50% 45%; }

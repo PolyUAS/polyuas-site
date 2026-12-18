@@ -90,6 +90,8 @@ if (!url) { // no form service: write the email for them, they press send
 /* Analytics (GoatCounter): page views, plus a few events. No cookies, no personal data, nothing sent if analytics is empty. */
 (() => {
   const code = window.CLUB.analytics; if (!code || location.protocol === "file:") return;
+  // count clean paths: no ?query (ad tags, cache-busters), no .html
+  window.goatcounter = { path: () => location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/" };
   const s = document.createElement("script"); s.async = true; s.src = "https://gc.zgo.at/count.js"; s.dataset.goatcounter = `https://${code}.goatcounter.com/count`; document.head.append(s);
   const page = location.pathname.split("/").pop() || "index.html";
   const send = (name, title) => { const gc = window.goatcounter; if (gc && gc.count) gc.count({ path: name, title: title || name, event: true }); };

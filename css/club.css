@@ -411,3 +411,4 @@ h2 { font-weight: 700; letter-spacing: -.015em; line-height: 1.12; text-wrap: ba
 @media (max-width: 860px) { .flight .media { aspect-ratio: 4 / 3; } .seasons li { grid-template-columns: 3.2rem 1fr; } .seasons span:last-child { grid-column: 2; } }
 .tiers .buys { display: block; margin-top: .45rem; font-style: normal; font-weight: 500; font-size: .92rem; color: var(--ink-2); line-height: 1.3; }
 .tier-cards p.buys { color: var(--ink); font-weight: 600; margin: .2rem 0 .8rem; }
+.mail-cta { align-self: center; } .mail-cta p { color: var(--ink-3); margin-top: .9rem; font-size: .95rem; }

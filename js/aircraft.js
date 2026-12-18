@@ -5,7 +5,9 @@
   document.querySelectorAll("[data-bd]").forEach((bd) => {
     const all = [...bd.querySelectorAll("[data-n]")];
     const mark = (n) => all.forEach((e) => e.classList.toggle("on", e.dataset.n === n));
-    all.forEach((e) => { e.addEventListener("pointerenter", () => mark(e.dataset.n)); e.addEventListener("focus", () => mark(e.dataset.n)); e.addEventListener("click", () => mark(e.dataset.n)); });
+    // the list item crossing the middle of the screen lights its number on the photo: no tapping needed
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) mark(e.target.dataset.n); }), { rootMargin: "-42% 0px -42% 0px" });
+    bd.querySelectorAll("li[data-n]").forEach((li) => io.observe(li));
   });
   const clips = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: 0.25 });
   document.querySelectorAll("video.clip").forEach((v) => { if (reduced) { v.controls = true; } else clips.observe(v); });
@@ -61,7 +63,6 @@
     const onScroll = () => { if (!reduced) go(warp((-sec.getBoundingClientRect().top / span() - A) / (B - A))); };
     const jump = (v, how) => { load(); if (reduced) go(v); else scrollTo({ top: sec.offsetTop + (A + unwarp(v) * (B - A)) * span(), behavior: how }); };
     // a part name takes you to the moment its parts are fully out
-    caps.forEach((c, i) => c.firstChild.addEventListener("click", () => jump(i === 0 ? 0 : i === caps.length - 1 ? 1 : +caps[i + 1].dataset.at - 0.012, "smooth")));
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: "100% 0px" }).observe(sec);
     addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", size); size(); label(); onScroll();
   });

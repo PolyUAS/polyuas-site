@@ -11,7 +11,7 @@
 .bd-osiris figure img { object-fit: contain; }
 .bp { position: absolute; left: var(--x); top: var(--y); width: 2rem; height: 2rem; margin: -1rem 0 0 -1rem; border-radius: 50%; border: 2px solid #08100d; background: var(--poly-canyon); color: #08100d; font: 700 .95rem/1 var(--font); cursor: pointer; transition: transform .25s var(--ease), box-shadow .25s; }
 .bp::after { content: ""; position: absolute; inset: -.5rem; }
-.bp.on, .bp:hover { transform: scale(1.25); box-shadow: 0 0 0 .4rem rgba(242, 199, 92, .3); }
+.bp.on { transform: scale(1.25); box-shadow: 0 0 0 .4rem rgba(242, 199, 92, .3); }
 .bd ol { list-style: none; counter-reset: n; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; margin-top: 1.5rem; }
 .bd li { counter-increment: n; position: relative; padding: 1.2rem 0 1.2rem 2.6rem; border-top: 1px solid var(--line); transition: border-color .25s; }
 .bd li::before { content: counter(n); position: absolute; left: 0; top: 1.15rem; font-weight: 700; font-size: 1.15rem; color: var(--poly-canyon); }
@@ -39,17 +39,16 @@
 .explode h2 { position: absolute; top: 7.5rem; font-size: clamp(1.8rem, 2.8vw, 2.6rem); }
 .explode ol { list-style: none; position: absolute; left: var(--pad); bottom: 8rem; width: min(21%, 18rem); }
 .explode li { border-top: 1px solid rgba(255, 255, 255, .14); }
-.explode li button { display: block; width: 100%; min-height: 2.75rem; padding: .5rem 0; border: 0; background: none; color: var(--ink-2); font: 600 1.05rem/1.3 var(--font); text-align: left; cursor: pointer; pointer-events: auto; transition: color .25s; }
-.explode li button:hover, .explode li.on button { color: var(--ink); } .explode li.on { border-color: var(--poly-canyon); }
+.explode li > b { display: block; width: 100%; min-height: 2.75rem; padding: .5rem 0; border: 0; background: none; color: var(--ink-2); font: 600 1.05rem/1.3 var(--font); text-align: left; cursor: default; pointer-events: auto; transition: color .25s; }
+.explode li.on > b { color: var(--ink); } .explode li.on { border-color: var(--poly-canyon); }
 .explode li > span { display: grid; grid-template-rows: 0fr; opacity: 0; color: var(--ink-2); transition: grid-template-rows .45s var(--ease), opacity .35s; }
 .explode li > span > i { overflow: hidden; font-style: normal; } .explode li.on > span { grid-template-rows: 1fr; opacity: 1; }
 .explode li.on > span > i { padding-bottom: .9rem; }
-.explode button:focus-visible { outline: 3px solid var(--poly-canyon); outline-offset: 3px; }
 @media (max-width: 860px) {
   .explode { height: 260vh; } .explode .stage { background: radial-gradient(ellipse 85% 40% at 50% 46%, #8fa295, #46604f 46%, rgba(8, 16, 13, 0) 100%), #08100d; }
   .explode h2 { top: 6rem; }
   .explode ol { display: grid; width: auto; right: var(--pad); bottom: 6.6rem; } .explode li { grid-area: 1 / 1; align-self: end; border: 0; opacity: 0; transition: opacity .3s; } .explode li.on { opacity: 1; }
-  .explode li button { min-height: 0; padding: 0 0 .2rem; font-size: 1.35rem; pointer-events: none; } .explode li > span { grid-template-rows: 1fr; } .explode li.on > span > i { padding: 0; }
+  .explode li > b { min-height: 0; padding: 0 0 .2rem; font-size: 1.35rem; } .explode li > span { grid-template-rows: 1fr; } .explode li.on > span > i { padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .explode { height: auto; } .explode .stage { position: relative; } .explode li, .explode li > span { transition: none; } }
 
@@ -81,3 +80,4 @@
   .tour-img { position: static; width: 100%; height: auto; transform: none !important; } .tour-shade { display: none; } .tour-title { position: static; margin-bottom: 1.5rem; }
   .tc { position: static; width: auto; opacity: 1 !important; transform: none !important; pointer-events: auto; margin-top: 2.5rem; }
 }
+.bp { pointer-events: none; }

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Site analytics | Poly UAS</title>
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="img/brand/favicon.png">
+<style>
+@font-face { font-family: "PU Sans"; font-weight: 400 800; font-display: swap; src: url("https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2") format("woff2"); }
+:root { --ink: #ECEAE4; --ink2: rgba(236,234,228,.62); --ink3: rgba(236,234,228,.38); --gold: #F2C75C; --green: #3E8E6A; --glass: rgba(255,255,255,.055); --edge: rgba(255,255,255,.13); }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #070B0A; color: var(--ink); font: 15px/1.45 "PU Sans", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+/* the lineup render, blurred, is what the glass refracts */
+body::before { content: ""; position: fixed; inset: -8%; z-index: -2; background: url("img/share.jpg") center / cover; filter: blur(60px) saturate(1.4) brightness(.55); }
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(60% 50% at 15% 0%, rgba(242,199,92,.16), transparent 70%), radial-gradient(50% 50% at 100% 100%, rgba(62,142,106,.22), transparent 70%), rgba(7,11,10,.55); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 36px) 60px; }
+header { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 26px; }
+header img { height: 34px; }
+header h1 { font-size: 1.05rem; font-weight: 600; margin: 0; color: var(--ink2); }
+.range { margin-left: auto; display: flex; gap: 4px; padding: 4px; }
+.range button { all: unset; cursor: pointer; padding: 7px 14px; border-radius: 999px; color: var(--ink2); font-weight: 600; font-size: .85rem; }
+.range button[aria-pressed="true"] { background: rgba(255,255,255,.14); color: var(--ink); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); }
+.glass { background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.025)); border: 1px solid var(--edge); border-radius: 22px;
+  backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 20px 50px rgba(0,0,0,.35); }
+.range.glass { border-radius: 999px; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.card { padding: 20px 22px; min-width: 0; }
+.card h2 { font-size: .82rem; font-weight: 600; color: var(--ink2); margin: 0 0 14px; }
+.kpi { grid-column: span 3; }
+.kpi b { display: block; font-size: 2.3rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kpi small { color: var(--ink3); }
+.chart { grid-column: span 12; }
+.half { grid-column: span 6; } .third { grid-column: span 4; }
+svg { display: block; width: 100%; height: 220px; overflow: visible; }
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: .9rem; }
+.bars li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bars li em { font-style: normal; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.bars li i { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: rgba(255,255,255,.07); overflow: hidden; }
+.bars li i::after { content: ""; display: block; height: 100%; width: var(--w); border-radius: 3px; background: linear-gradient(90deg, var(--gold), #E0A93A); }
+.bars.green li i::after { background: linear-gradient(90deg, #5DBB8F, var(--green)); }
+.empty { color: var(--ink3); font-size: .9rem; }
+.funnel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.funnel div { text-align: center; padding: 12px 6px; border-radius: 14px; background: rgba(255,255,255,.05); }
+.funnel b { display: block; font-size: 1.4rem; } .funnel small { color: var(--ink3); }
+#login { max-width: 440px; margin: 12vh auto 0; padding: 30px; }
+#login h2 { margin: 0 0 6px; font-size: 1.3rem; } #login p { color: var(--ink2); margin: 0 0 18px; }
+#login label { display: block; font-size: .8rem; color: var(--ink2); margin: 12px 0 6px; }
+#login input { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--edge); background: rgba(0,0,0,.3); color: var(--ink); font: inherit; }
+#login button, .ghost { margin-top: 18px; padding: 11px 18px; border: 0; border-radius: 12px; background: var(--gold); color: #1A1406; font: inherit; font-weight: 700; cursor: pointer; }
+.ghost { background: rgba(255,255,255,.1); color: var(--ink2); font-weight: 600; margin: 0; padding: 7px 14px; border-radius: 999px; font-size: .85rem; }
+.err { color: #F08A7A; font-size: .9rem; margin-top: 10px; }
+.foot { margin-top: 22px; color: var(--ink3); font-size: .8rem; display: flex; gap: 14px; flex-wrap: wrap; }
+.foot a { color: var(--ink2); }
+@media (max-width: 900px) { .kpi { grid-column: span 6; } .half, .third { grid-column: span 12; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="img/brand/logo-dark.webp" alt="Poly UAS">
+    <h1>Site analytics</h1>
+    <div class="range glass" role="group" aria-label="Time range" hidden>
+      <button data-d="1">24 h</button><button data-d="7" aria-pressed="true">7 days</button><button data-d="30">30 days</button><button data-d="90">90 days</button><button data-d="365">Year</button>
+    </div>
+  </header>
+
+  <form id="login" class="glass" hidden>
+    <h2>Sign in to the dashboard</h2>
+    <p>Paste the club's GoatCounter API key. It stays in this browser only.</p>
+    <label for="site">GoatCounter site code</label><input id="site" value="polyuas" autocomplete="off" spellcheck="false">
+    <label for="key">API key</label><input id="key" type="password" autocomplete="off" spellcheck="false">
+    <button>Open dashboard</button>
+    <div class="err" id="err"></div>
+  </form>
+
+  <main id="dash" hidden>
+    <div class="grid">
+      <section class="glass card kpi"><h2>Visits</h2><b id="k-visits">–</b><small id="k-visits-d"></small></section>
+      <section class="glass card kpi"><h2>Busiest day</h2><b id="k-peak">–</b><small id="k-peak-d"></small></section>
+      <section class="glass card kpi"><h2>Donate clicks</h2><b id="k-donate">–</b><small>to Cal Poly Giving</small></section>
+      <section class="glass card kpi"><h2>Sponsor emails</h2><b id="k-sponsor">–</b><small>clicks on "Email us about sponsoring"</small></section>
+
+      <section class="glass card chart"><h2>Visits per day</h2><svg id="spark" role="img" aria-label="Visits per day"></svg></section>
+
+      <section class="glass card half"><h2>Pages</h2><ul class="bars" id="pages"></ul></section>
+      <section class="glass card half"><h2>Where visitors came from</h2><ul class="bars green" id="refs"></ul></section>
+
+      <section class="glass card half"><h2>How far people scroll</h2><div id="scroll"></div></section>
+      <section class="glass card half"><h2>Time on page</h2><ul class="bars green" id="time"></ul></section>
+
+      <section class="glass card third"><h2>Countries</h2><ul class="bars" id="locations"></ul></section>
+      <section class="glass card third"><h2>Devices</h2><ul class="bars green" id="sizes"></ul></section>
+      <section class="glass card third"><h2>Browsers</h2><ul class="bars" id="browsers"></ul></section>
+      <section class="glass card third"><h2>Operating systems</h2><ul class="bars green" id="systems"></ul></section>
+      <section class="glass card third"><h2>Links clicked</h2><ul class="bars" id="out"></ul></section>
+      <section class="glass card third"><h2>Languages</h2><ul class="bars green" id="languages"></ul></section>
+    </div>
+    <div class="foot"><span id="updated"></span><a id="full" target="_blank" rel="noopener">Full GoatCounter dashboard</a><button class="ghost" id="logout">Sign out</button></div>
+  </main>
+</div>
+<script>
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s), demo = new URLSearchParams(location.search).has("demo");
+  const nice = { "index.html": "Home", "": "Home", "competitions.html": "Competitions", "aircraft.html": "Aircraft", "shadowfax.html": "Shadowfax", "osiris.html": "Osiris", "munin.html": "Munin", "team.html": "Team", "sponsorship.html": "Sponsorship" };
+  const pageName = (p) => nice[p.replace(/^\//, "")] || p;
+  let days = 7, cfg = JSON.parse(localStorage.getItem("pu-gc") || "null");
+
+  async function api(path, q = {}) {
+    const end = new Date(); end.setMinutes(0, 0, 0); end.setHours(end.getHours() + 1);
+    const start = new Date(end - days * 864e5);
+    const u = new URL(`https://${cfg.site}.goatcounter.com/api/v0/${path}`);
+    Object.entries({ start: start.toISOString(), end: end.toISOString(), ...q }).forEach(([k, v]) => u.searchParams.set(k, v));
+    const r = await fetch(u, { headers: { Authorization: `Bearer ${cfg.key}`, "Content-Type": "application/json" } });
+    if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "That API key was not accepted." : `GoatCounter answered ${r.status}.`);
+    return r.json();
+  }
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function bars(el, rows, n = 7) {
+    rows = rows.filter((r) => r.count > 0).slice(0, n);
+    if (!rows.length) { el.outerHTML = `<p class="empty" id="${el.id}">Nothing yet for this range.</p>`; return; }
+    const max = Math.max(...rows.map((r) => r.count));
+    el.innerHTML = rows.map((r) => `<li><span>${esc(r.name)}</span><em>${r.count.toLocaleString()}</em><i style="--w:${(100 * r.count / max).toFixed(1)}%"></i></li>`).join("");
+  }
+  function spark(daysList) {
+    const svg = $("#spark"), W = svg.clientWidth || 1000, H = 220, pad = 26, n = daysList.length;
+    const max = Math.max(1, ...daysList.map((d) => d.v)), x = (i) => pad + (W - 2 * pad) * (n < 2 ? 0.5 : i / (n - 1)), y = (v) => H - pad - (H - 2 * pad) * v / max;
+    const pts = daysList.map((d, i) => [x(i), y(d.v)]);
+    const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+    const area = `${line} L${x(n - 1).toFixed(1)} ${H - pad} L${x(0).toFixed(1)} ${H - pad} Z`;
+    const ticks = daysList.map((d, i) => ({ d, i })).filter(({ i }) => n <= 10 || i % Math.ceil(n / 8) === 0 || i === n - 1);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C75C" stop-opacity=".45"/><stop offset="1" stop-color="#F2C75C" stop-opacity="0"/></linearGradient></defs>
+      <line x1="${pad}" x2="${W - pad}" y1="${H - pad}" y2="${H - pad}" stroke="rgba(255,255,255,.12)"/>
+      <path d="${area}" fill="url(#g)"/><path d="${line}" fill="none" stroke="#F2C75C" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${n > 40 ? 0 : 3.2}" fill="#F2C75C"><title>${daysList[i].day}: ${daysList[i].v}</title></circle>`).join("")}
+      ${ticks.map(({ d, i }) => `<text x="${x(i)}" y="${H - 6}" fill="rgba(236,234,228,.4)" font-size="11" text-anchor="middle">${d.day.slice(5)}</text>`).join("")}
+      <text x="${pad}" y="${pad - 8}" fill="rgba(236,234,228,.4)" font-size="11">${max}</text>`;
+  }
+
+  // events are named by js/club.js: click-donate, click-sponsor-email, out-<host>, scroll-<page>-<pct>, time-<page>-<bucket>
+  function render(t, hits, st) {
+    const sum = (f) => hits.filter((h) => f(h.path)).reduce((a, h) => a + h.count, 0);
+    const pageHits = hits.filter((h) => !h.event);
+    $("#k-visits").textContent = t.total.toLocaleString();
+    $("#k-visits-d").textContent = `in the last ${days === 1 ? "24 hours" : days + " days"}`;
+    const daily = (t.stats || []).map((s) => ({ day: s.day, v: s.daily }));
+    const peak = daily.reduce((a, d) => (d.v > a.v ? d : a), { v: 0, day: "" });
+    $("#k-peak").textContent = peak.v.toLocaleString(); $("#k-peak-d").textContent = peak.day || "";
+    $("#k-donate").textContent = sum((p) => p === "click-donate").toLocaleString();
+    $("#k-sponsor").textContent = sum((p) => p === "click-sponsor-email").toLocaleString();
+    spark(daily);
+    bars($("#pages"), pageHits.map((h) => ({ name: pageName(h.path), count: h.count })), 9);
+    bars($("#refs"), st.toprefs.map((r) => ({ name: r.name || "Typed in or bookmarked", count: r.count })));
+    bars($("#out"), hits.filter((h) => h.path.startsWith("out-") || h.path === "click-email").map((h) => ({ name: h.path === "click-email" ? "Club email" : h.path.slice(4), count: h.count })));
+    for (const k of ["locations", "sizes", "browsers", "systems", "languages"]) bars($("#" + k), st[k]);
+    // scroll: per page, the share of visits that got 50% and 100% of the way down
+    const sc = {}; hits.forEach((h) => { const m = /^scroll-(.+)-(\d+)$/.exec(h.path); if (m) (sc[m[1]] ||= {})[m[2]] = h.count; });
+    const views = Object.fromEntries(pageHits.map((h) => [(h.path.replace(/^\//, "").replace(".html", "") || "index"), h.count]));
+    const keys = Object.keys(sc).sort((a, b) => (views[b] || 0) - (views[a] || 0)).slice(0, 4);
+    $("#scroll").innerHTML = keys.length ? keys.map((k) => { const v = Math.max(views[k] || 0, sc[k][25] || 0, 1);
+      return `<div style="margin-bottom:12px"><div style="font-size:.85rem;color:var(--ink2);margin-bottom:6px">${esc(pageName(k + ".html"))}</div><div class="funnel">${[25, 50, 75, 100].map((m) => `<div><b>${Math.round(100 * (sc[k][m] || 0) / v)}%</b><small>reach ${m}%</small></div>`).join("")}</div></div>`; }).join("")
+      : `<p class="empty">Nothing yet for this range.</p>`;
+    const tb = {}; hits.forEach((h) => { const m = /^time-.+-(0-10s|10-30s|30-60s|1-3min|3min\+)$/.exec(h.path); if (m) tb[m[1]] = (tb[m[1]] || 0) + h.count; });
+    bars($("#time"), ["0-10s", "10-30s", "30-60s", "1-3min", "3min+"].map((b) => ({ name: b.replace("-", " to ").replace("min+", " min or more"), count: tb[b] || 0 })), 5);
+    $("#updated").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  }
+
+  async function load() {
+    $("#login").hidden = true; $("#dash").hidden = false; $(".range").hidden = false;
+    $("#full").href = demo ? "#" : `https://${cfg.site}.goatcounter.com`;
+    if (demo) return render(...fake());
+    try {
+      const [t, h, ...lists] = await Promise.all([api("stats/total"), api("stats/hits", { limit: 100 }), ...["toprefs", "locations", "sizes", "browsers", "systems", "languages"].map((p) => api("stats/" + p, { limit: 8 }))]);
+      const st = {}; ["toprefs", "locations", "sizes", "browsers", "systems", "languages"].forEach((k, i) => (st[k] = lists[i].stats || []));
+      render(t, h.hits || [], st);
+    } catch (e) { localStorage.removeItem("pu-gc"); showLogin(e.message); }
+  }
+  function showLogin(msg = "") { $("#dash").hidden = true; $(".range").hidden = true; $("#login").hidden = false; $("#err").textContent = msg; }
+
+  // made-up numbers for ?demo, so the layout can be checked before there is real traffic
+  function fake() {
+    const r = (a, b) => Math.round(a + Math.random() * (b - a)), stats = [];
+    for (let i = days - 1; i >= 0; i--) stats.push({ day: new Date(Date.now() - i * 864e5).toISOString().slice(0, 10), daily: r(20, 140) });
+    const pg = [["/index.html", 900], ["/aircraft.html", 410], ["/osiris.html", 260], ["/sponsorship.html", 180], ["/munin.html", 150], ["/competitions.html", 140], ["/team.html", 120], ["/shadowfax.html", 95]];
+    const hits = pg.map(([p, c]) => ({ path: p, count: c, event: false }));
+    [["click-donate", 23], ["click-sponsor-email", 9], ["click-email", 6], ["out-instagram.com", 31], ["out-join.slack.com", 18], ["out-linkedin.com", 12]].forEach(([p, c]) => hits.push({ path: p, count: c, event: true }));
+    for (const [p, v] of [["index", 900], ["aircraft", 410], ["osiris", 260], ["sponsorship", 180]]) [25, 50, 75, 100].forEach((m, i) => hits.push({ path: `scroll-${p}-${m}`, count: Math.round(v * [0.92, 0.7, 0.52, 0.38][i]), event: true }));
+    [["0-10s", 310], ["10-30s", 420], ["30-60s", 360], ["1-3min", 280], ["3min+", 90]].forEach(([b, c]) => hits.push({ path: `time-index-${b}`, count: c, event: true }));
+    const L = (a) => a.map(([name, count]) => ({ name, count }));
+    return [{ total: stats.reduce((a, s) => a + s.daily, 0), stats }, hits, {
+      toprefs: L([["", 640], ["google.com", 410], ["instagram.com", 220], ["linkedin.com", 96], ["calpoly.edu", 61]]),
+      locations: L([["United States", 1510], ["India", 66], ["Canada", 21], ["United Kingdom", 12]]),
+      sizes: L([["Phones", 1020], ["Computer monitors", 560], ["Tablets", 70]]),
+      browsers: L([["Safari", 820], ["Chrome", 690], ["Edge", 80], ["Firefox", 40]]),
+      systems: L([["iOS", 790], ["Windows", 410], ["macOS", 280], ["Android", 170]]),
+      languages: L([["English", 1580], ["Spanish", 40], ["Hindi", 22]]) }];
+  }
+
+  $("#login").addEventListener("submit", (e) => { e.preventDefault(); cfg = { site: $("#site").value.trim(), key: $("#key").value.trim() }; if (!cfg.site || !cfg.key) return; localStorage.setItem("pu-gc", JSON.stringify(cfg)); load(); });
+  $("#logout").addEventListener("click", () => { localStorage.removeItem("pu-gc"); cfg = null; showLogin(); });
+  document.querySelectorAll(".range button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".range button").forEach((x) => x.setAttribute("aria-pressed", x === b)); days = +b.dataset.d; load(); }));
+  if (demo || cfg) load(); else showLogin();
+})();
+</script>
+</body>
+</html>

@@ -19,7 +19,7 @@ window.CLUB = {
   ],
   email: "polyuas@calpoly.edu",
   // GoatCounter site code (polyuas -> polyuas.goatcounter.com). Empty = no analytics at all.
-  analytics: "",
+  analytics: "polyuas",
   // Form endpoints. Empty = the form opens a filled-in email to the address above.
   forms: { contact: "", partner: "" },
 };

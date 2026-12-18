@@ -8,7 +8,7 @@
   // header + footer
   const head = document.createElement("header");
   head.className = "site-head";
-  head.innerHTML = `<a class="brand" href="index.html"><img src="img/brand/logo-dark.png" alt="Poly UAS: Unmanned Aircraft Systems" width="1200" height="345"></a>
+  head.innerHTML = `<a class="brand" href="index.html"><img src="img/brand/logo-dark.webp" alt="Poly UAS: Unmanned Aircraft Systems" width="1200" height="345"></a>
     <a class="donate head-donate" data-donate href="#">Donate</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <ul class="nav" id="nav">${C.nav.map((n) => `<li><a href="${n.href}"${n.href === here || (n.also || []).includes(here) ? ' aria-current="page"' : ""}>${n.label}</a></li>`).join("")}<li><a class="donate" data-donate href="#">Donate</a></li></ul>`;

@@ -397,3 +397,17 @@ h2 { font-weight: 700; letter-spacing: -.015em; line-height: 1.12; text-wrap: ba
 .hero.short .wrap { padding-bottom: 6vh; }
 @media (min-width: 861px) { .hero.field img, .hero.field::after { height: min(58.6vw, 88vh); } .hero.field img { object-position: 50% 40%; } .hero.field .wrap { margin-top: -3.5rem; } }
 .cards.two .media { aspect-ratio: 2 / 1; } .cards.two a[href="team.html"] img { object-position: 50% 0; }
+
+/* home: flight clip, season timeline */
+.joinline { color: var(--ink-2); margin-top: 1.2rem; }
+.flight { position: relative; background: var(--bg); }
+.flight .media { aspect-ratio: 21 / 9; max-height: 82vh; width: 100%; }
+.flight .media .clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.flight-cap { color: var(--ink-3); padding-top: .9rem; padding-bottom: .4rem; font-size: .95rem; }
+.seasons { list-style: none; margin: 0 0 2rem; padding: 0; }
+.seasons li { display: grid; grid-template-columns: 3.6rem 6.5rem 1fr; gap: .8rem; align-items: baseline; padding: .75rem 0; border-top: 1px solid var(--line); }
+.seasons li:last-child { border-bottom: 1px solid var(--line); }
+.seasons b { color: var(--poly-canyon); font-weight: 700; } .seasons span:first-of-type { font-weight: 700; color: var(--ink); } .seasons span:last-child { color: var(--ink-2); }
+@media (max-width: 860px) { .flight .media { aspect-ratio: 4 / 3; } .seasons li { grid-template-columns: 3.2rem 1fr; } .seasons span:last-child { grid-column: 2; } }
+.tiers .buys { display: block; margin-top: .45rem; font-style: normal; font-weight: 500; font-size: .92rem; color: var(--ink-2); line-height: 1.3; }
+.tier-cards p.buys { color: var(--ink); font-weight: 600; margin: .2rem 0 .8rem; }

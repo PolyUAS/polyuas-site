@@ -51,7 +51,8 @@
     function load() { // coarse to fine, so scrubbing works before every frame is in
       if (started) return; started = true;
       const order = [], seen = new Set();
-      for (let st = 16; st >= 1; st >>= 1) for (let i = 0; i < N; i += st) if (!seen.has(i)) { seen.add(i); order.push(i); }
+      for (let st = 16; st >= (phone ? 2 : 1); st >>= 1) for (let i = 0; i < N; i += st) if (!seen.has(i)) { seen.add(i); order.push(i); }
+      if (!seen.has(N - 1)) order.push(N - 1); // phones take every other frame: half the data, still smooth under a thumb
       let k = 0; const next = () => { if (k >= order.length) return; const i = order[k++], im = new Image(); im.src = base + pad(i) + ".webp"; im.decode().then(() => { frames[i] = im; shown = ""; if (!raf) draw(); next(); }, next); };
       for (let w = 0; w < 6; w++) next();
     }

@@ -6,9 +6,20 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Poly UAS | Cal Poly San Luis Obispo</title>
 <meta name="description" content="Student group at Cal Poly SLO focused on the development of unmanned aerial systems.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Poly UAS">
+<meta property="og:title" content="Poly UAS | Cal Poly San Luis Obispo">
+<meta property="og:description" content="Student group at Cal Poly SLO focused on the development of unmanned aerial systems.">
+<meta property="og:url" content="https://zekebuk.github.io/polyuas-site/">
+<meta property="og:image" content="https://zekebuk.github.io/polyuas-site/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Render of Shadowfax, Osiris and Munin side by side in a dark hangar">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" href="img/brand/favicon.png">
 <link rel="stylesheet" href="css/club.css">
+<link rel="stylesheet" href="css/aircraft.css">
 <link rel="stylesheet" href="css/cursor.css">
 <script src="js/config.js"></script>
 </head>
@@ -18,7 +29,7 @@
 <section class="hero photo">
   <div class="shot"><img src="img/flag_d.webp" srcset="img/flag_m.webp 960w, img/flag_d.webp 1640w" sizes="100vw" alt="The Poly UAS team in front of an American flag in a Mojave hangar, with their drone on the floor" fetchpriority="high" decoding="async"></div>
   <div class="wrap">
-    <h1 class="logo-title"><img src="img/brand/logo-dark.png" alt="Poly UAS: Unmanned Aircraft Systems" width="1200" height="345"></h1>
+    <h1 class="logo-title"><img src="img/brand/logo-dark.webp" alt="Poly UAS: Unmanned Aircraft Systems" width="1200" height="345"></h1>
     <div>
       <p>Cal Poly San Luis Obispo student group focused on the development of unmanned aerial systems.</p>
       <div class="cta-row"><a class="btn accent" data-slack target="_blank" rel="noopener" href="#">Join the team</a><a class="btn" data-donate href="#">Support us</a></div>
@@ -26,21 +37,28 @@
   </div>
 </section>
 
+<!-- tour -->
+<section class="tour" data-tour aria-label="Our aircraft">
+  <div class="stage"><img class="tour-img" src="img/lineup_tour_m.webp" srcset="img/lineup_tour_m.webp 2880w, img/lineup_tour_d.webp 5760w" sizes="(max-width: 860px) 2880px, 5760px" width="2880" height="1620" alt="Render of Shadowfax, Osiris and Munin side by side in a dark hangar" fetchpriority="high" decoding="async">
+    <div class="tour-shade"></div><div class="tour-side"></div><h2 class="tour-title">Our aircraft</h2><div class="tc" data-box="0.052,0.549,0.358,0.784"><p class="ac-year">2025</p><h2>Shadowfax</h2><dl><div><dt>3rd</dt><dd>mission and design, <span class="nb">C-UASC 2025</span></dd></div><div><dt>25 lb</dt><dd>all-up</dd></div><div><dt>22 in</dt><dd>props</dd></div></dl><p class="tc-go"><a href="aircraft.html#shadowfax">See it come apart</a><a href="shadowfax.html">More about Shadowfax</a></p></div><div class="tc" data-box="0.358,0.57,0.715,0.802"><p class="ac-year">2026</p><h2>Osiris</h2><dl><div><dt>Top 5</dt><dd>of 32 teams, <span class="nb">C-UASC 2026</span></dd></div><div><dt>24 in</dt><dd>props</dd></div><div><dt>40 min</dt><dd>hover</dd></div></dl><p class="tc-go"><a href="aircraft.html#osiris">See it come apart</a><a href="osiris.html">More about Osiris</a></p></div><div class="tc" data-box="0.719,0.562,0.944,0.784"><p class="ac-year">2027</p><h2>Munin</h2><dl><div><dt>Foldable pack-out</dt></div><div><dt>2027</dt><dd>competes next</dd></div><div><dt>Fully modular</dt></div></dl><p class="tc-go"><a href="aircraft.html#munin">See it come apart</a><a href="munin.html">More about Munin</a></p></div></div>
+</section>
+<!-- /tour -->
 <section class="block">
   <div class="wrap rise" data-reveal>
     <h2>Autonomous drones for real-world problems.</h2>
     <p class="lede">Poly UAS empowers students to develop autonomous drone systems that address real world challenges through hands-on innovation, interdisciplinary collaboration, and competition driven excellence.</p>
-    <div class="stats">
-      <div class="stat"><b>Top 5</b><span>of 32 teams at <span class="nb">C-UASC 2026</span>, with Osiris</span></div>
-      <div class="stat"><b>3rd</b><span>in mission demonstration and design at <span class="nb">C-UASC 2025</span>, with Shadowfax</span></div>
-      <div class="stat"><b>All majors</b><span>Anyone can join. No drone or engineering experience needed.</span></div>
-    </div>
+    <p class="joinline">Anyone can join, from any major. No drone or engineering experience needed.</p>
     <div class="builds">
       <div class="build"><h3>Competition aircraft</h3><p>An autonomous aircraft for <span class="nb">C-UASC</span>, hosted by Cal State LA: designed, built and flown by students.</p></div>
       <div class="build"><h3>FPV builds</h3><p>Custom FPV drone builds as internal projects.</p></div>
       <div class="build"><h3>Advanced projects</h3><p>Drone swarms and large-scale VTOLs.</p></div>
     </div>
   </div>
+</section>
+
+<section class="flight" aria-label="Osiris taking off">
+  <div class="media still" data-reveal><video class="clip" poster="img/osiris_takeoff_poster.webp" muted loop playsinline preload="none" aria-label="Osiris taking off from its landing pad at Mojave"><source src="video/osiris_takeoff.mp4" type="video/mp4"></video></div>
+  <p class="wrap flight-cap">Osiris taking off at <span class="nb">C-UASC 2026</span>, Mojave.</p>
 </section>
 
 <section class="block alt">
@@ -51,6 +69,11 @@
         <div class="label">Competitions</div>
         <h2>Built to compete.</h2>
         <p>Poly UAS is a student-run organization at Cal Poly focused on solving challenges and developing our members' abilities as engineers. We build unmanned aircraft systems to compete in package delivery and navigation competitions.</p>
+        <ol class="seasons">
+          <li><b>2025</b><span>Shadowfax</span><span>3rd in mission demonstration and design, <span class="nb">C-UASC</span></span></li>
+          <li><b>2026</b><span>Osiris</span><span>Top 5 of 32 teams, with the heaviest payload dropped most accurately, <span class="nb">C-UASC</span></span></li>
+          <li><b>2027</b><span>Munin</span><span>Competes next</span></li>
+        </ol>
         <a class="btn" href="competitions.html">Competitions</a>
       </div>
     </div>
@@ -62,8 +85,8 @@
     <div class="cards two">
       <a class="card rise" data-reveal href="team.html"><div class="media" data-track><img src="img/team_card.webp" alt="The Poly UAS team in club polos" loading="lazy" decoding="async"></div>
         <div class="body"><h3>Meet the Team</h3><p>At Poly UAS, we're a passionate group of engineers, designers, and innovators. From concept to flight, our team collaborates to design, build, and test drones for real-world applications and student competitions.</p><span class="more">Meet the team</span></div></a>
-      <a class="card rise" data-reveal href="aircraft.html"><div class="media" data-track><img src="img/lineup_card.webp" alt="Render of Shadowfax, Osiris and Munin side by side" loading="lazy" decoding="async"></div>
-        <div class="body"><h3>Our aircraft</h3><p>Shadowfax (2025), Osiris (2026) and Munin (2027): one aircraft a season, designed and built by the team.</p><span class="more">See the aircraft</span></div></a>
+      <a class="card rise" data-reveal href="sponsorship.html"><div class="media" data-track><img src="img/field_m.webp" alt="Poly UAS members walking off the runway at Mojave with Shadowfax ready for takeoff" loading="lazy" decoding="async"></div>
+        <div class="body"><h3>Partner with us</h3><p>Sponsors put parts, batteries and competition travel in the hands of students who design, build and fly real aircraft.</p><span class="more">See sponsorship</span></div></a>
     </div>
   </div>
 </section>
@@ -77,6 +100,7 @@
 </section>
 </main>
 <script src="js/club.js"></script>
+<script src="js/aircraft.js"></script>
 <script src="js/cursor.js"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
   document.querySelectorAll("[data-explode]").forEach((sec) => {
     const M = JSON.parse(sec.querySelector("script").textContent), N = M.count, phone = innerWidth <= 860, base = sec.dataset.explode + (phone ? "m/" : "d/");
     const canvas = sec.querySelector("canvas"), ctx = canvas.getContext("2d"), caps = [...sec.querySelectorAll("li")];
-    const A = 0.02, B = 0.92; // scroll before A holds it assembled, after B holds it apart
+    const A = 0.01, B = 0.97; // a sliver of hold at each end only, so the parts are always moving while you scroll through
     const clamp = (x) => Math.min(1, Math.max(0, x)), frames = new Array(N);
     let goal = 0, now = 0, raf = 0, last = 0, started = false, shown = "";
     // camera: the widest box around each moment, then averaged, so it pulls back before parts reach the edge and never jitters
@@ -63,7 +63,7 @@
     const onScroll = () => { if (!reduced) go(warp((-sec.getBoundingClientRect().top / span() - A) / (B - A))); };
     const jump = (v, how) => { load(); if (reduced) go(v); else scrollTo({ top: sec.offsetTop + (A + unwarp(v) * (B - A)) * span(), behavior: how }); };
     // a part name takes you to the moment its parts are fully out
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: "100% 0px" }).observe(sec);
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: "300% 0px" }).observe(sec); // frames are in before you arrive
     addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", size); size(); label(); onScroll();
   });
 
@@ -72,10 +72,8 @@
   document.querySelectorAll("[data-tour]").forEach((sec) => {
     const stage = sec.querySelector(".stage"), img = sec.querySelector(".tour-img"), cards = [...sec.querySelectorAll(".tc")], title = sec.querySelector(".tour-title"), side = sec.querySelector(".tour-side");
     const IW = 2880, IH = 1620, boxes = cards.map((c) => c.dataset.box.split(",").map(Number));
-    // where the scroll holds still (pairs of [progress, view]); views: 0 = the whole lineup, 1..3 = each aircraft
-    const K = [[0, 0], [0.1, 0], [0.24, 1], [0.37, 1], [0.51, 2], [0.64, 2], [0.78, 3], [1, 3]];
-    const ease = (x) => x * x * x * (x * (6 * x - 15) + 10);
-    const at = (p) => { for (let i = 0; i < K.length - 1; i++) { const [p0, v0] = K[i], [p1, v1] = K[i + 1]; if (p <= p1) return v0 === v1 ? v0 : v0 + (v1 - v0) * ease((p - p0) / (p1 - p0)); } return 3; };
+    // views: 0 = the whole lineup, 1..3 = each aircraft. The camera never stops: it slows near each view (speed drops to 30 %) and picks up between them.
+    const at = (p) => { const x = 3 * Math.min(1, Math.max(0, (p - 0.02) / 0.96)), n = Math.min(2, Math.floor(x)), f = x - n; return n + f - 0.7 * Math.sin(2 * Math.PI * f) / (2 * Math.PI); };
     let goal = 0, now = 0, raf = 0, last = 0, W = 0, H = 0, views = [];
     function layout() {
       W = stage.clientWidth; H = stage.clientHeight; const phone = W <= 860;

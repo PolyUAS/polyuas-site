@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://polyuas.org/</loc></url>
-  <url><loc>https://polyuas.org/competitions</loc></url>
-  <url><loc>https://polyuas.org/aircraft</loc></url>
   <url><loc>https://polyuas.org/shadowfax</loc></url>
   <url><loc>https://polyuas.org/osiris</loc></url>
   <url><loc>https://polyuas.org/munin</loc></url>

@@ -46,14 +46,14 @@
 .explode li.on > span > i { padding-bottom: .9rem; }
 @media (max-width: 860px) {
   .explode { height: 260vh; } .explode .stage { background: radial-gradient(ellipse 85% 40% at 50% 46%, #8fa295, #46604f 46%, rgba(8, 16, 13, 0) 100%), #08100d; }
-  .explode h2 { top: 6rem; }
+  .explode h2 { top: 8.2rem; }
   .explode ol { display: grid; width: auto; right: var(--pad); bottom: 6.6rem; } .explode li { grid-area: 1 / 1; align-self: end; border: 0; opacity: 0; transition: opacity .3s; } .explode li.on { opacity: 1; }
   .explode li > b { min-height: 0; padding: 0 0 .2rem; font-size: 1.35rem; } .explode li > span { grid-template-rows: 1fr; } .explode li.on > span > i { padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .explode { height: auto; } .explode .stage { position: relative; } .explode li, .explode li > span { transition: none; } }
 
 /* aircraft tour: sticky stage, the lineup render moves under it */
-.tour { height: 520vh; position: relative; }
+.tour { height: 440vh; position: relative; }
 .tour .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0a0b0b; }
 .tour-img { position: absolute; left: 0; top: 0; width: 2880px; height: 1620px; max-width: none; transform-origin: 0 0; will-change: transform;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent); -webkit-mask-composite: source-in;
@@ -70,7 +70,7 @@
 .tc-go { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; } .tc-go a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--poly-canyon); text-underline-offset: .3em; text-decoration-thickness: 2px; }
 .tc-go a:hover { color: var(--poly-canyon); }
 @media (max-width: 860px) {
-  .tour { height: 470vh; } .tour-title { top: 8.5rem; }
+  .tour { height: 400vh; } .tour-title { top: 8.5rem; }
   .tc { left: var(--pad); right: var(--pad); width: auto; bottom: 4.6rem; }
   .tour-side { background: linear-gradient(to top, rgba(8, 16, 13, .95), rgba(8, 16, 13, .7) 34%, rgba(8, 16, 13, 0) 50%); } .tc h2 { margin-bottom: .9rem; }
   .tc dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; } .tc dl div { display: block; } .tc dt { min-width: 0; } .tc dd { font-size: .9rem; line-height: 1.3; }

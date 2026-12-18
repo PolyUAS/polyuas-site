@@ -26,7 +26,7 @@
 <body>
 <main>
 
-<section class="hero photo">
+<section class="hero photo" id="top" data-spy="home">
   <div class="shot"><img src="img/flag_d.webp" srcset="img/flag_m.webp 960w, img/flag_d.webp 1380w" sizes="100vw" alt="The Poly UAS team in front of an American flag in a Mojave hangar, with their drone on the floor" fetchpriority="high" decoding="async"></div>
   <div class="wrap">
     <h1 class="logo-title"><img src="img/brand/logo-dark.webp" alt="Poly UAS: Unmanned Aircraft Systems" width="1200" height="345"></h1>
@@ -37,12 +37,6 @@
   </div>
 </section>
 
-<!-- tour -->
-<section class="tour" data-tour aria-label="Our aircraft">
-  <div class="stage"><img class="tour-img" src="img/lineup_tour_m.webp" srcset="img/lineup_tour_m.webp 2880w, img/lineup_tour_d.webp 5760w" sizes="(max-width: 860px) 2880px, 5760px" width="2880" height="1620" alt="Render of Shadowfax, Osiris and Munin side by side in a dark hangar" fetchpriority="high" decoding="async">
-    <div class="tour-shade"></div><div class="tour-side"></div><h2 class="tour-title">Our aircraft</h2><div class="tc" data-box="0.052,0.549,0.358,0.784"><p class="ac-year">2025</p><h2>Shadowfax</h2><dl><div><dt>3rd</dt><dd>mission and design, <span class="nb">C-UASC 2025</span></dd></div><div><dt>25 lb</dt><dd>all-up</dd></div><div><dt>22 in</dt><dd>props</dd></div></dl><p class="tc-go"><a href="shadowfax.html">More about Shadowfax</a></p></div><div class="tc" data-box="0.358,0.57,0.715,0.802"><p class="ac-year">2026</p><h2>Osiris</h2><dl><div><dt>Top 5</dt><dd>of 32 teams, <span class="nb">C-UASC 2026</span></dd></div><div><dt>Heaviest</dt><dd>payload carried at <span class="nb">C-UASC</span></dd></div><div><dt>50 min</dt><dd>flight time carrying 3 kg</dd></div></dl><p class="tc-go"><a href="osiris.html">More about Osiris</a></p></div><div class="tc" data-box="0.719,0.562,0.944,0.784"><p class="ac-year">2027</p><h2>Munin</h2><dl><div><dt>80 min</dt><dd>flight time</dd></div><div><dt>Foldable pack-out</dt></div><div><dt>Fully modular</dt></div></dl><p class="tc-go"><a href="munin.html">More about Munin</a></p></div></div>
-</section>
-<!-- /tour -->
 <section class="block">
   <div class="wrap rise" data-reveal>
     <h2>Autonomous drones for real-world problems.</h2>
@@ -55,6 +49,13 @@
     </div>
   </div>
 </section>
+
+<!-- tour -->
+<section class="tour" id="aircraft" data-spy="aircraft" data-tour aria-label="Our aircraft">
+  <div class="stage"><img class="tour-img" src="img/lineup_tour_m.webp" srcset="img/lineup_tour_m.webp 2880w, img/lineup_tour_d.webp 5760w" sizes="(max-width: 860px) 2880px, 5760px" width="2880" height="1620" alt="Render of Shadowfax, Osiris and Munin side by side in a dark hangar" fetchpriority="high" decoding="async">
+    <div class="tour-shade"></div><div class="tour-side"></div><h2 class="tour-title">Our aircraft</h2><div class="tc" data-box="0.052,0.549,0.358,0.784"><p class="ac-year">2025</p><h2>Shadowfax</h2><dl><div><dt>3rd</dt><dd>mission and design, <span class="nb">C-UASC 2025</span></dd></div><div><dt>25 lb</dt><dd>all-up</dd></div><div><dt>Autonomous</dt><dd>package delivery</dd></div></dl><p class="tc-go"><a href="shadowfax.html">More about Shadowfax</a></p></div><div class="tc" data-box="0.358,0.57,0.715,0.802"><p class="ac-year">2026</p><h2>Osiris</h2><dl><div><dt>Top 5</dt><dd>of 32 teams, <span class="nb">C-UASC 2026</span></dd></div><div><dt>Heaviest</dt><dd>payload carried at <span class="nb">C-UASC</span></dd></div><div><dt>50 min</dt><dd>flight time carrying 3 kg</dd></div></dl><p class="tc-go"><a href="osiris.html">More about Osiris</a></p></div><div class="tc" data-box="0.719,0.562,0.944,0.784"><p class="ac-year">2027</p><h2>Munin</h2><dl><div><dt>80 min</dt><dd>flight time</dd></div><div><dt>Foldable pack-out</dt></div><div><dt>Fully modular</dt></div></dl><p class="tc-go"><a href="munin.html">More about Munin</a></p></div></div>
+</section>
+<!-- /tour -->
 
 <section class="block ac-row" aria-label="Our aircraft in flight">
   <div class="wrap">
@@ -78,7 +79,16 @@
   </div>
 </section>
 
-<section class="block alt">
+<!-- explode -->
+<section class="explode" data-explode="media/explode/osiris/" aria-label="Osiris exploded view">
+  <script type="application/json">{"count":90,"w":2560,"h":1440,"box":[[0.2633,0.2597,0.7719,0.7264],[0.2633,0.2597,0.7719,0.7264],[0.2633,0.2597,0.7719,0.7264],[0.2633,0.2583,0.7719,0.7264],[0.2625,0.2569,0.7727,0.7264],[0.2617,0.2542,0.7742,0.7264],[0.2602,0.25,0.7758,0.7264],[0.2586,0.2458,0.7773,0.7264],[0.257,0.2403,0.7797,0.7264],[0.2547,0.2333,0.7828,0.7264],[0.2523,0.2264,0.7859,0.7264],[0.2492,0.2181,0.7898,0.7264],[0.2469,0.2083,0.7937,0.7264],[0.2437,0.1986,0.7977,0.7264],[0.2398,0.1889,0.8023,0.7264],[0.2367,0.1792,0.807,0.7264],[0.2328,0.1681,0.8117,0.7264],[0.2297,0.1583,0.8164,0.7264],[0.2266,0.1486,0.8211,0.7264],[0.2234,0.1389,0.825,0.7264],[0.2203,0.1292,0.8297,0.7264],[0.2172,0.1208,0.8336,0.7264],[0.2148,0.1139,0.8367,0.7264],[0.2125,0.1069,0.8398,0.7264],[0.2109,0.1014,0.843,0.7264],[0.2094,0.0972,0.8445,0.7264],[0.2078,0.0931,0.8469,0.7264],[0.207,0.0903,0.8477,0.7264],[0.2062,0.0889,0.8484,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2055,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7264],[0.2062,0.0875,0.8492,0.7278],[0.2062,0.0875,0.8492,0.7292],[0.2062,0.0875,0.8492,0.7319],[0.2062,0.0875,0.8492,0.7361],[0.2062,0.0875,0.8492,0.7403],[0.2062,0.0875,0.8492,0.7444],[0.2062,0.0875,0.8492,0.7514],[0.2062,0.0875,0.8492,0.7583],[0.2062,0.0875,0.8492,0.7653],[0.2062,0.0875,0.8492,0.7736],[0.2062,0.0875,0.8492,0.7833],[0.2062,0.0875,0.8492,0.7917],[0.2062,0.0875,0.8492,0.8014],[0.2062,0.0875,0.8492,0.8111],[0.2062,0.0875,0.8492,0.8208],[0.2062,0.0875,0.8492,0.8292],[0.2062,0.0875,0.8492,0.8375],[0.2062,0.0875,0.8492,0.8458],[0.2062,0.0875,0.8492,0.8528],[0.2062,0.0875,0.8492,0.8597],[0.2062,0.0875,0.8492,0.8653],[0.2062,0.0875,0.8492,0.8708],[0.2062,0.0875,0.8492,0.875],[0.2062,0.0875,0.8492,0.8778],[0.2062,0.0875,0.8492,0.8806],[0.2062,0.0875,0.8492,0.8819],[0.2062,0.0875,0.8492,0.8819],[0.2062,0.0875,0.8492,0.8833],[0.2062,0.0875,0.8492,0.8833]]}</script>
+  <div class="stage"><canvas role="img" aria-label="Render of Osiris coming apart into its parts"></canvas>
+    <div class="wrap"><h2>Osiris</h2><ol><li data-at="0.0"><b>Assembled</b><span><i>A heavy-lift quadcopter.</i></span></li><li data-at="0.08"><b>Motors and props</b><span><i>Large props, sized for long, heavy-lift flights.</i></span></li><li data-at="0.28"><b>Arms</b><span><i>The arms come off for transport and repair.</i></span></li><li data-at="0.42"><b>Batteries</b><span><i>Two packs built by the team.</i></span></li><li data-at="0.55"><b>Body</b><span><i>The center frame.</i></span></li><li data-at="0.66"><b>Payload module</b><span><i>Lowers the package and lets it go.</i></span></li><li data-at="0.8"><b>Landing gear</b><span><i>Carbon-fiber legs.</i></span></li><li data-at="0.93"><b>Every part</b><span><i>The whole aircraft, laid out.</i></span></li></ol>
+    </div>
+  </div>
+</section>
+<!-- /explode -->
+<section class="block alt" id="competitions" data-spy="competitions">
   <div class="wrap">
     <div class="split" >
       <div class="media" data-track data-reveal><img src="img/flies_d.webp" srcset="img/flies_m.webp 960w, img/flies_d.webp 1600w" sizes="(max-width: 860px) 100vw, 55vw" alt="Shadowfax in flight above desert mountains and wind turbines at Mojave" loading="lazy" decoding="async"></div>
@@ -92,13 +102,102 @@
           <li><b>2026</b><span>Osiris</span><span>Top 5 of 32 teams and the heaviest payload carried, <span class="nb">C-UASC</span></span></li>
           <li><b>2027</b><span>Munin</span><span>Competes next</span></li>
         </ol>
-        <a class="btn" href="competitions.html">Competitions</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="block">
+<!-- comps -->
+<section class="year" id="y2026">
+  <div class="wrap year-grid">
+    <div class="year-num" aria-hidden="true">2026</div>
+    <div class="year-body rise" data-reveal>
+      <div class="label"><span class="nb">C-UASC</span> · Osiris</div>
+      <h2><span class="nb">C-UASC</span> Competition 2026</h2>
+      <p class="result">Top 5 of 32 teams. <em>Carried the heaviest payload of any team, and dropped it most accurately.</em></p>
+      <ul class="facts">
+      <li><b>Where</b><span>Mojave Air &amp; Space Port, organized by Cal State LA</span></li>
+      <li><b>Institutions</b><span>San Diego State, Cornell, IIT-Bombay, Cal State LA, CSU Bakersfield, Cal Poly SLO</span></li>
+      <li><b>Sponsors</b><span>Northrop Grumman, Scaled Composites, Terra-Gen, Mojave Air &amp; Space Port</span></li>
+      <li><b>Aircraft</b><span><a href="osiris.html">Osiris</a></span></li>
+    </ul>
+      <p class="lede">Osiris is an autonomous heavy-lift quadcopter designed to complete selected <span class="nb">C-UASC</span> mission objectives through reliable waypoint navigation, target identification, target localization, and package handling. The aircraft was designed around payload capacity, modular integration, field serviceability, and repeatable autonomous operation.</p>
+      <div class="gallery">
+        <div class="media wide" data-track data-reveal><img src="img/comp26_hover_d.webp" srcset="img/comp26_hover_m.webp 960w, img/comp26_hover_d.webp 1024w" sizes="(max-width: 860px) 100vw, 40vw" alt="Osiris hovering over its landing pad at Mojave" loading="lazy" decoding="async"></div>
+        <div class="media" data-track data-reveal><img src="img/comp26_prep_d.webp" srcset="img/comp26_prep_m.webp 619w, img/comp26_prep_d.webp 844w" sizes="(max-width: 860px) 100vw, 20vw" style="object-position:50% 72%" alt="The team prepping Osiris on the flight line" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="label" style="margin-top:3rem">Competition sponsors</div>
+      <div class="logos wall four">
+      <figure><img src="img/logos/northrop-grumman.png" style="width:86.0%" alt="Northrop Grumman" loading="lazy" decoding="async"></figure>
+      <figure><img src="img/logos/scaled-composites.png" style="width:60.5%" alt="Scaled Composites" loading="lazy" decoding="async"></figure>
+      <figure><img src="img/logos/terra-gen-white.png" style="width:56%" alt="Terra-Gen" loading="lazy" decoding="async"></figure>
+      <figure><img src="img/logos/mojave.png" style="width:70.0%" alt="Mojave Air &amp; Space Port" loading="lazy" decoding="async"></figure>
+    </div>
+      <p style="margin-top:2.5rem"><a class="btn" href="osiris.html">Explore Osiris</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="year alt" id="y2025">
+  <div class="wrap year-grid">
+    <div class="year-num" aria-hidden="true">2025</div>
+    <div class="year-body">
+      <div class="rise" data-reveal>
+        <div class="label"><span class="nb">C-UASC</span> · Shadowfax</div>
+        <h2>Third in mission demonstration and design.</h2>
+        <p>Shadowfax is a 25-pound autonomous quadcopter designed for package delivery. The custom frame and package delivery mechanism were designed and built by our engineering team. Designed for the 2025 <span class="nb">C-UASC</span> Competition, the aircraft demonstrated reliable autonomous performance and real-world mission capability.</p>
+      </div>
+      <div class="media year-media" data-track data-reveal><img src="img/liftoff_d.webp" srcset="img/liftoff_m.webp 960w, img/liftoff_d.webp 1200w" sizes="(max-width: 860px) 100vw, 55vw" alt="Shadowfax lifting off a runway at Mojave" loading="lazy" decoding="async"></div>
+      <p class="rise" data-reveal style="margin-top:2.5rem"><a class="btn" href="shadowfax.html">Explore Shadowfax</a></p>
+  <div class="gallery">
+      <div class="media wide" data-track data-reveal><img src="img/mojave_table_d.webp" srcset="img/mojave_table_m.webp 960w, img/mojave_table_d.webp 1100w" sizes="(max-width: 860px) 100vw, 40vw" alt="The team going over Shadowfax with a judge at C-UASC 2025" loading="lazy" decoding="async"></div>
+      <div class="media" data-track data-reveal><img src="img/overhead_d.webp" srcset="img/overhead_m.webp 960w, img/overhead_d.webp 1920w" sizes="(max-width: 860px) 100vw, 40vw" alt="Shadowfax in flight, seen from below" loading="lazy" decoding="async"></div>
+      <div class="media" data-track data-reveal><img src="img/mojave_hold_d.webp" srcset="img/mojave_hold_m.webp 960w, img/mojave_hold_d.webp 766w" sizes="(max-width: 860px) 100vw, 40vw" alt="A team member holding Shadowfax on the flight line" loading="lazy" decoding="async"></div>
+      <div class="media wide" data-track data-reveal><img src="img/mojave_heli_d.webp" srcset="img/mojave_heli_m.webp 960w, img/mojave_heli_d.webp 1200w" sizes="(max-width: 860px) 100vw, 40vw" alt="The team beside an unmanned helicopter at Mojave" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<section class="year" id="y2024">
+  <div class="wrap year-grid">
+    <div class="year-num" aria-hidden="true">2024</div>
+    <div class="year-body rise" data-reveal>
+      <div class="label">Where it started</div>
+      <h2>FPV quads.</h2>
+      <p>Our first builds were custom FPV quadcopters. We built, tuned and flew them before taking on a competition aircraft.</p>
+      <div class="gallery">
+        <div class="media" data-track data-reveal><img src="img/fpv_quads_d.webp" srcset="img/fpv_quads_m.webp 960w, img/fpv_quads_d.webp 1500w" sizes="(max-width: 860px) 100vw, 40vw" alt="Two of the club's custom FPV quadcopters on the field table" loading="lazy" decoding="async"></div>
+        <div class="media wide" data-track data-reveal><img src="img/fpv_sky_d.webp" srcset="img/fpv_sky_m.webp 960w, img/fpv_sky_d.webp 1500w" sizes="(max-width: 860px) 100vw, 40vw" alt="Members watching a quad fly overhead" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="year" id="research">
+  <div class="wrap year-grid">
+    <div class="year-num" aria-hidden="true">Research</div>
+    <div class="year-body rise" data-reveal>
+      <h2>Student projects on our aircraft</h2>
+      <p>Students also study the club's aircraft for a Cal Poly senior project or a summer research project.</p>
+      <div class="research">
+        <article>
+          <div class="label">Summer research (SURP), 2025</div>
+          <h3>Landing gear that soaks up the hit</h3>
+          <p>Ryan Roth modelled landing-gear designs for the 2025 aircraft in MSC ADAMS. He printed the best designs and drop-tested them to measure how hard each one lands.</p>
+          <p class="who">Advised by Prof. Xi (Julia) Wu. Funded by the College of Engineering Dean's Innovation Fund.</p>
+        </article>
+        <article>
+          <div class="label">Senior project, 2025</div>
+          <h3>Drone package delivery system</h3>
+          <p>Four mechanical engineering seniors designed a payload delivery module for the club's aircraft. They tested its strength, drop accuracy and how securely it holds the payload.</p>
+          <p class="who">Aiden Sim, James Glanville, Matthew Wyant and Ryan O'Toole. Advised by Dr. Eltahry Elghandour, sponsored by Dr. Xi (Julia) Wu.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /comps -->
+<section class="block" data-spy="none">
   <div class="wrap">
     <div class="cards two">
       <a class="card rise" data-reveal href="team.html"><div class="media" data-track><img src="img/team_card.webp" alt="The Poly UAS team in club polos" loading="lazy" decoding="async"></div>

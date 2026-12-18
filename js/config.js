@@ -4,9 +4,10 @@ window.CLUB = {
   draftText: "Preview. Not the live site yet.",
   name: "Poly UAS",
   nav: [
-    { href: "index.html", label: "Home" },
-    { href: "competitions.html", label: "Competitions" },
-    { href: "aircraft.html", label: "Aircraft", also: ["shadowfax.html", "osiris.html", "munin.html"] },
+    { href: "index.html", label: "Home", key: "home" },
+    { href: "index.html#aircraft", label: "Aircraft", key: "aircraft", also: ["shadowfax.html", "osiris.html", "munin.html"],
+      sub: [{ href: "index.html#aircraft", label: "Lineup", phone: true }, { href: "shadowfax.html", label: "Shadowfax" }, { href: "osiris.html", label: "Osiris" }, { href: "munin.html", label: "Munin" }] },
+    { href: "index.html#competitions", label: "Competitions", key: "competitions" },
     { href: "team.html", label: "Team" },
     { href: "sponsorship.html", label: "Sponsorship" },
   ],

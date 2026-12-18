@@ -11,8 +11,35 @@
   head.innerHTML = `<a class="brand" href="index.html"><img src="img/brand/logo-dark.webp" alt="Poly UAS: Unmanned Aircraft Systems" width="1200" height="345"></a>
     <a class="donate head-donate" data-donate href="#">Donate</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
-    <ul class="nav" id="nav">${C.nav.map((n) => `<li><a href="${n.href}"${n.href === here || (n.also || []).includes(here) ? ' aria-current="page"' : ""}>${n.label}</a></li>`).join("")}<li><a class="donate" data-donate href="#">Donate</a></li></ul>`;
+    <ul class="nav" id="nav">${C.nav.map((n) => { const cur = here !== "index.html" && (n.href === here || (n.also || []).includes(here));
+      const sub = n.sub ? `<ul class="sub">${n.sub.map((s) => `<li${s.phone ? ' class="phone-only"' : ""}><a href="${s.href}"${s.href === here ? ' aria-current="page"' : ""}>${s.label}</a></li>`).join("")}</ul>` : "";
+      return `<li${n.sub ? ' class="has-sub"' : ""}><a href="${n.href}" data-key="${n.key || ""}"${cur ? ' aria-current="page"' : ""}${n.sub ? ' aria-haspopup="true" aria-expanded="false"' : ""}>${n.label}</a>${sub}</li>`; }).join("")}<li><a class="donate" data-donate href="#">Donate</a></li></ul>`;
   document.body.prepend(head);
+  // Aircraft menu: hover opens it on a mouse; on touch the first tap opens it and the list takes you there
+  const touch = () => matchMedia("(hover: none), (max-width: 860px)").matches;
+  head.querySelectorAll(".has-sub").forEach((li) => {
+    const a = li.firstElementChild, set = (o) => { li.classList.toggle("open", o); a.setAttribute("aria-expanded", o); };
+    a.addEventListener("click", (e) => { if (touch() && !li.classList.contains("open")) { e.preventDefault(); set(true); } else set(false); });
+    li.addEventListener("mouseenter", () => { if (!touch()) set(true); }); li.addEventListener("mouseleave", () => { if (!touch()) set(false); });
+    li.querySelectorAll(".sub a").forEach((s) => s.addEventListener("click", () => set(false)));
+    document.addEventListener("click", (e) => { if (!li.contains(e.target)) set(false); });
+    addEventListener("scroll", () => { if (touch() && li.classList.contains("open")) set(false); }, { passive: true });
+    li.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); a.focus(); } });
+  });
+  // one scrolling page: the tab for the part you are reading lights up
+  const spies = [...document.querySelectorAll("[data-spy]")];
+  if (spies.length) {
+    const tabs = [...head.querySelectorAll(".nav > li > a[data-key]")];
+    let cur = "";
+    const spy = () => {
+      let k = spies[0].dataset.spy;
+      for (const s of spies) if (s.getBoundingClientRect().top <= innerHeight * 0.45) k = s.dataset.spy;
+      if (k === cur) return; cur = k;
+      tabs.forEach((t) => (t.dataset.key === k ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current")));
+      window.__section = k; document.dispatchEvent(new CustomEvent("section", { detail: k }));
+    };
+    addEventListener("scroll", spy, { passive: true }); addEventListener("load", spy); spy();
+  }
   const btn = head.querySelector(".menu-btn"), nav = head.querySelector(".nav");
   btn.addEventListener("click", () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
 
@@ -94,7 +121,8 @@ if (!url) { // no form service: write the email for them, they press send
   window.goatcounter = { path: () => location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/" };
   const s = document.createElement("script"); s.async = true; s.src = "https://gc.zgo.at/count.js"; s.dataset.goatcounter = `https://${code}.goatcounter.com/count`; document.head.append(s);
   const page = location.pathname.split("/").pop() || "index.html";
-  const send = (name, title) => { const gc = window.goatcounter; if (gc && gc.count) gc.count({ path: name, title: title || name, event: true }); };
+  const q = [], send = (name, title) => { const gc = window.goatcounter, e = { path: name, title: title || name, event: true }; if (gc && gc.count) gc.count(e); else q.push(e); };
+  s.addEventListener("load", () => { const gc = window.goatcounter; if (gc && gc.count) q.splice(0).forEach((e) => gc.count(e)); });
   // clicks: donate, sponsor email, Slack, socials, other sites
   addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
@@ -103,6 +131,10 @@ if (!url) { // no form service: write the email for them, they press send
     else if (h.startsWith("mailto:")) send(h.includes("subject=Sponsoring") ? "click-sponsor-email" : "click-email", `Email from ${page}`);
     else if (/^https?:/.test(h) && !h.includes(location.host)) send("out-" + new URL(h).hostname.replace(/^www\./, ""), `Out from ${page}`);
   }, { passive: true });
+  // which parts of the scrolling page people reach (home, aircraft, competitions), once each per visit
+  const seen = new Set();
+  const section = (k) => { if (k && k !== "none" && !seen.has(k)) { seen.add(k); send(`section-${k}`, `Reached ${k}`); } };
+  document.addEventListener("section", (e) => section(e.detail)); section(window.__section);
   // how far down each page people get (25/50/75/100 %)
   const hit = new Set();
   addEventListener("scroll", () => {

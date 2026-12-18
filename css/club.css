@@ -444,3 +444,24 @@ h2 { font-weight: 700; letter-spacing: -.015em; line-height: 1.12; text-wrap: ba
 .hero.photo .shot img { object-position: 50% 92%; }
 @media (max-width: 860px) { .hero.photo .shot { height: auto; aspect-ratio: 5 / 4; margin-top: 7.1rem; } .hero.photo .shot img { object-position: 50% 100%; } }
 #y2024 .gallery .media { aspect-ratio: 4 / 3; } #y2024 .gallery .media:last-child { grid-column: auto; } #y2024 .gallery .media img { object-position: 50% 45%; }
+/* Aircraft menu in the tabs */
+.nav .has-sub { position: relative; }
+.nav .has-sub > a::after { content: ""; display: inline-block; width: .38em; height: .38em; margin: 0 0 .2em .45em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: .7; }
+.nav .sub { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); list-style: none; margin: 0; padding: .7rem 0 0; min-width: 10.5rem; }
+.nav .sub::before { content: ""; position: absolute; inset: .7rem 0 0; background: rgba(8, 16, 13, .96); border: 1px solid var(--line); border-radius: 6px; z-index: -1; }
+.nav .has-sub.open .sub { display: block; }
+.nav .sub li { position: relative; }
+.nav .sub a { display: block; padding: .6rem 1.2rem; white-space: nowrap; }
+.nav .sub li:first-child + li a, .nav .sub li:first-child:not(.phone-only) a { padding-top: .8rem; }
+.nav .sub li:last-child a { padding-bottom: .8rem; }
+.nav .phone-only { display: none; }
+@media (max-width: 860px) {
+  .nav .sub { position: fixed; top: 100%; left: 0; right: 0; transform: none; padding: 0; min-width: 0; background: rgba(8, 16, 13, .97); border-bottom: 1px solid var(--line); }
+  .nav .sub::before { display: none; }
+  .nav .has-sub.open .sub { display: flex; justify-content: space-between; padding: .1rem var(--pad) .2rem; }
+  .nav .phone-only { display: block; }
+  .nav .sub a, .nav .sub li:first-child + li a, .nav .sub li:first-child:not(.phone-only) a, .nav .sub li:last-child a { padding: .55rem 0; }
+}
+/* the one scrolling page: section jumps land below the fixed header */
+#aircraft { scroll-margin-top: 0; } #competitions, #y2026, #y2025, #y2024, #research { scroll-margin-top: 4.5rem; }
+@media (max-width: 860px) { .nav .has-sub > a::after { margin-left: .3em; width: .32em; height: .32em; } } @media (max-width: 380px) { .nav a { font-size: .8rem; } }

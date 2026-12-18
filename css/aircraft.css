@@ -70,7 +70,7 @@
 .tc-go { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; } .tc-go a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--poly-canyon); text-underline-offset: .3em; text-decoration-thickness: 2px; }
 .tc-go a:hover { color: var(--poly-canyon); }
 @media (max-width: 860px) {
-  .tour { height: 470vh; } .tour-title { top: 6rem; }
+  .tour { height: 470vh; } .tour-title { top: 8.5rem; }
   .tc { left: var(--pad); right: var(--pad); width: auto; bottom: 4.6rem; }
   .tour-side { background: linear-gradient(to top, rgba(8, 16, 13, .95), rgba(8, 16, 13, .7) 34%, rgba(8, 16, 13, 0) 50%); } .tc h2 { margin-bottom: .9rem; }
   .tc dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; } .tc dl div { display: block; } .tc dt { min-width: 0; } .tc dd { font-size: .9rem; line-height: 1.3; }

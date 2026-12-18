@@ -465,3 +465,9 @@ h2 { font-weight: 700; letter-spacing: -.015em; line-height: 1.12; text-wrap: ba
 /* the one scrolling page: section jumps land below the fixed header */
 #aircraft { scroll-margin-top: 0; } #competitions, #y2026, #y2025, #y2024, #research { scroll-margin-top: 4.5rem; }
 @media (max-width: 860px) { .nav .has-sub > a::after { margin-left: .3em; width: .32em; height: .32em; } } @media (max-width: 380px) { .nav a { font-size: .8rem; } }
+
+/* phones: the Aircraft row hangs off the header itself (a fixed child is not reliable under backdrop-filter in Safari) */
+@media (max-width: 860px) {
+  .nav .has-sub { position: static; }
+  .nav .sub { position: absolute; top: 100%; left: 0; right: 0; }
+}

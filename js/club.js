@@ -23,7 +23,8 @@
     li.addEventListener("mouseenter", () => { if (!touch()) set(true); }); li.addEventListener("mouseleave", () => { if (!touch()) set(false); });
     li.querySelectorAll(".sub a").forEach((s) => s.addEventListener("click", () => set(false)));
     document.addEventListener("click", (e) => { if (!li.contains(e.target)) set(false); });
-    addEventListener("scroll", () => { if (touch() && li.classList.contains("open")) set(false); }, { passive: true });
+    let y0 = 0; a.addEventListener("click", () => (y0 = scrollY));
+    addEventListener("scroll", () => { if (touch() && li.classList.contains("open") && Math.abs(scrollY - y0) > 40) set(false); }, { passive: true });
     li.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); a.focus(); } });
   });
   // one scrolling page: the tab for the part you are reading lights up

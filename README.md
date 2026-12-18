@@ -3,6 +3,8 @@
 The site for Cal Poly Unmanned Aircraft Systems, live at **https://polyuas.org**.
 It is plain HTML, CSS and JavaScript hosted free on GitHub Pages. There is no build step, no server and no monthly bill.
 
+**Site analytics: [polyuas.org/dashboard](https://polyuas.org/dashboard).** Visits, pages, where people came from, devices, scroll depth and Donate/sponsor clicks. Paste the club's GoatCounter API key the first time ([details](#analytics-dashboard)).
+
 ## Change something on the site
 
 `main` is the live site and is locked: only org admins can merge into it. Everyone else works on `dev`:
@@ -40,7 +42,7 @@ Donations go to the club's Cal Poly Giving page (the `donate` link in `js/config
 
 ## Analytics dashboard
 
-Open **https://polyuas.org/dashboard.html**. Search engines don't index it and no page links to it.
+Open **https://polyuas.org/dashboard**. Search engines don't index it and no page links to it.
 
 - The first time, paste the club's GoatCounter API key. It is saved in your browser only, and **Sign out** removes it.
 - The dashboard shows visits per day, the most-visited pages, where visitors came from, country, device, browser and OS, how far people scroll, time on page, and clicks on Donate, the sponsor email and outside links.

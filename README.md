@@ -5,18 +5,18 @@ It is plain HTML, CSS and JavaScript hosted free on GitHub Pages. There is no bu
 
 ## Change something on the site
 
-`main` is the live site. Bigger changes go to the `dev` branch first:
+`main` is the live site and is locked: only org admins can merge into it. Everyone else works on `dev`:
 
 1. Make your changes on `dev`, or on a branch made from `dev`.
 2. Open a pull request into `dev` and have another officer look it over.
-3. When `dev` looks right, open a pull request from `dev` into `main`. Merging it publishes.
+3. When `dev` looks right, open a pull request from `dev` into `main` and ask an admin to merge it. Merging publishes.
 
-Small text fixes can go straight to `main` with the steps below.
+The steps below show how to edit a file on GitHub. Pick `dev` in the branch menu first.
 
 
 1. Open the file on GitHub (`index.html`, `team.html` and so on) and click the pencil icon.
 2. Edit the text between the tags. Leave the `<...>` tags as they are.
-3. Click **Commit changes** on `main`. The site updates in 1 to 3 minutes.
+3. Click **Commit changes**. Once it is merged into `main`, the site updates in 1 to 3 minutes.
 
 | To change | Edit |
 |---|---|
@@ -63,6 +63,6 @@ The site code sits in `js/config.js` as `analytics: "polyuas"`. Leaving it empty
 
 ## Who can change what
 
-- Anyone with write access to `PolyUAS/polyuas-site` can edit the site.
+- Anyone with write access to `PolyUAS/polyuas-site` can edit `dev`. Only org admins can merge into `main`.
 - Pages settings and adding people need an admin of the PolyUAS GitHub org.
 - Pass access on to the next officers every year.

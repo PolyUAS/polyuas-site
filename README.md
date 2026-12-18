@@ -51,7 +51,7 @@ Open **https://polyuas.org/dashboard**. Search engines don't index it and no pag
 
 The counting is anonymous: no cookies and no personal data. That is why the footer only needs a one-line note.
 
-Account: GoatCounter site `polyuas` (https://polyuas.goatcounter.com), registered to polyuas@calpoly.edu. The login is in **Club Passcodes**, in the officers' Officer Transition folder on Drive.
+Account: GoatCounter site `polyuas` (https://polyuas.goatcounter.com), registered to polyuas@calpoly.edu. The login is in **Club Passcodes**, in the officers Drive.
 To make a new API key, go to GoatCounter › Settings › API and give it the "Read statistics" permission only. Share the key with officers directly, never in the repo.
 The site code sits in `js/config.js` as `analytics: "polyuas"`. Leaving it empty turns analytics off.
 

@@ -1,6 +1,6 @@
 // The one place for links, nav and form endpoints. Pages read window.CLUB.
 window.CLUB = {
-  draft: true,
+  draft: false,
   draftText: "Preview. Not the live site yet.",
   name: "Poly UAS",
   nav: [

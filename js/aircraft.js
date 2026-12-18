@@ -17,15 +17,15 @@
   document.querySelectorAll("[data-explode]").forEach((sec) => {
     const M = JSON.parse(sec.querySelector("script").textContent), N = M.count, phone = innerWidth <= 860, base = sec.dataset.explode + (phone ? "m/" : "d/");
     const canvas = sec.querySelector("canvas"), ctx = canvas.getContext("2d"), caps = [...sec.querySelectorAll("li")];
-    const A = 0.05, B = 0.86; // scroll before A holds it assembled, after B holds it apart
+    const A = 0.02, B = 0.92; // scroll before A holds it assembled, after B holds it apart
     const clamp = (x) => Math.min(1, Math.max(0, x)), frames = new Array(N);
     let goal = 0, now = 0, raf = 0, last = 0, started = false, shown = "";
     // camera: the widest box around each moment, then averaged, so it pulls back before parts reach the edge and never jitters
     const wide = M.box.map((_, i) => { let x0 = 1, y0 = 1, x1 = 0, y1 = 0; for (let k = Math.max(0, i - 7); k <= Math.min(N - 1, i + 7); k++) { const b = M.box[k]; x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); } return [x0, y0, x1, y1]; });
     const cam = wide.map((_, i) => { const r = [0, 0, 0, 0]; let n = 0; for (let k = i - 7; k <= i + 7; k++) { const b = wide[Math.min(N - 1, Math.max(0, k))]; for (let j = 0; j < 4; j++) r[j] += b[j]; n++; } return r.map((v) => v / n); });
-    // scroll runs slower where one group has settled and the next begins, quicker in between
+    // scroll eases only slightly around each group, so the parts keep moving with the wheel and never stop dead
     const stops = [...new Set([0, ...caps.map((c) => +c.dataset.at), 1])];
-    const warp = (u) => { u = clamp(u); let k = 0; while (k < stops.length - 2 && u > stops[k + 1]) k++; const a = stops[k], w = stops[k + 1] - a, x = (u - a) / w; return a + w * (x - 0.6 * Math.sin(2 * Math.PI * x) / (2 * Math.PI)); };
+    const warp = (u) => { u = clamp(u); let k = 0; while (k < stops.length - 2 && u > stops[k + 1]) k++; const a = stops[k], w = stops[k + 1] - a, x = (u - a) / w; return a + w * (x - 0.12 * Math.sin(2 * Math.PI * x) / (2 * Math.PI)); };
     const unwarp = (v) => { let a = 0, b = 1; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (warp(m) < v) a = m; else b = m; } return (a + b) / 2; };
     const pad = (i) => String(i).padStart(4, "0");
     const nearest = (t) => { for (let r = 0; r < N; r++) { if (frames[t - r]) return t - r; if (frames[t + r]) return t + r; } return -1; };
@@ -45,7 +45,7 @@
     function label() { let k = 0; caps.forEach((c, i) => { if (now >= +c.dataset.at - 0.005) k = i; }); caps.forEach((c, i) => { c.classList.toggle("on", i === k); c.firstChild.setAttribute("aria-current", i === k ? "step" : "false"); }); }
     function tick(t) {
       const dt = Math.min(0.05, Math.max(0.004, (t - last) / 1000)); last = t;
-      now += (goal - now) * (1 - Math.exp(-dt * 9));
+      now += (goal - now) * (1 - Math.exp(-dt * 16));
       if (Math.abs(goal - now) < 0.0006) now = goal;
       draw(); label(); raf = now === goal ? 0 : requestAnimationFrame(tick);
     }
@@ -97,7 +97,7 @@
     }
     function tick(t) {
       const dt = Math.min(0.05, Math.max(0.004, (t - last) / 1000)); last = t;
-      now += (goal - now) * (1 - Math.exp(-dt * 8)); if (Math.abs(goal - now) < 0.0005) now = goal;
+      now += (goal - now) * (1 - Math.exp(-dt * 13)); if (Math.abs(goal - now) < 0.0005) now = goal;
       render(); raf = now === goal ? 0 : requestAnimationFrame(tick);
     }
     const onScroll = () => { const span = sec.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / span)); goal = at(p); if (reduced) { now = goal; render(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };

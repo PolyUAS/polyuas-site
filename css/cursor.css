@@ -10,3 +10,6 @@
 .reticle.lock i { --d: 9px; border-color: #BD8B13; }
 .reticle.wide i { --d: 26px; }
 .reticle.press i { --d: 6px; }
+html.reticle-on, html.reticle-on * { cursor: none !important; }
+.reticle b { position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%; background: #F2C75C; }
+.reticle.lock b { background: #BD8B13; }

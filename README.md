@@ -13,8 +13,7 @@ It is plain HTML, CSS and JavaScript hosted free on GitHub Pages. There is no bu
 2. Open a pull request into `dev` and have another officer look it over.
 3. When `dev` looks right, open a pull request from `dev` into `main` and ask an admin to merge it. Merging publishes.
 
-The steps below show how to edit a file on GitHub. Pick `dev` in the branch menu first.
-
+The easiest way to make changes is with Claude: see [Editing with Claude](#editing-with-claude). For a quick text fix by hand, pick `dev` in the branch menu on GitHub, then:
 
 1. Open the file on GitHub (`index.html`, `team.html` and so on) and click the pencil icon.
 2. Edit the text between the tags. Leave the `<...>` tags as they are.
@@ -23,16 +22,35 @@ The steps below show how to edit a file on GitHub. Pick `dev` in the branch menu
 | To change | Edit |
 |---|---|
 | Menu, Donate link, Slack invite, Instagram and LinkedIn, club email | `js/config.js` |
-| Home page | `index.html` |
-| Competitions and the research section | `competitions.html` |
+| Home page, including Competitions and Research | `index.html` |
 | Officers and headshots | `team.html` (photos go in `img/`) |
 | Sponsor logos and sponsor levels | `sponsorship.html` (logos go in `img/logos/`) |
-| Aircraft pages | `aircraft.html`, `shadowfax.html`, `osiris.html`, `munin.html` |
+| Aircraft pages | `shadowfax.html`, `osiris.html`, `munin.html` |
 
 Tips:
 - Use `.webp` or `.jpg` images under about 300 KB. Big photos make the site slow on phones.
 - The Slack invite link expires now and then. Make a new one in Slack and paste it into `js/config.js`.
 - If something breaks, open **Commits** on GitHub, find the last good one and revert to it.
+
+## Editing with Claude
+
+This site was built with Claude, and you don't need to know how to code to keep it going. Describe the change and Claude edits the files.
+
+**In the browser:** go to [claude.ai/code](https://claude.ai/code), connect a GitHub account that has write access to this repo, and pick `PolyUAS/polyuas-site`.
+
+**On your computer:** clone the repo, open the folder in [Claude Code](https://code.claude.com/docs) and ask to see the site locally before you push anything.
+
+Start with something like this:
+
+> Read README.md first. Work on a new branch from `dev`. On the Team page, add Jane Doe as Software Lead using the photo I attached. Check it at phone and desktop size, show me screenshots, then open a pull request into `dev`.
+
+What works well:
+- Ask for one change at a time, and name the page and section.
+- Attach the photo, or a screenshot with what you want changed.
+- Most visitors are on phones, so always ask for a phone check.
+- Look at the result yourself before it goes to `main`.
+
+**One rule:** check every result or stat against the official results before it goes up.
 
 ## Sponsors and email
 

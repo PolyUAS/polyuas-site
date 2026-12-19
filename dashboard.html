@@ -33,18 +33,25 @@ header h1 { font-size: 1.05rem; font-weight: 600; margin: 0; color: var(--ink2);
 .kpi small { color: var(--ink3); }
 .chart { grid-column: span 12; }
 .half { grid-column: span 6; } .third { grid-column: span 4; }
-svg { display: block; width: 100%; height: 220px; overflow: visible; }
+.cols { display: flex; align-items: flex-end; gap: 6px; height: 190px; padding-top: 24px; } .cols.tall { height: 230px; gap: clamp(2px, .6vw, 10px); }
+.cols > div { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; cursor: default; }
+.cols u { text-decoration: none; font-size: .82rem; font-weight: 600; margin-bottom: 5px; font-variant-numeric: tabular-nums; }
+.cols i { flex: none; display: block; width: 100%; max-width: 56px; height: var(--h); min-height: 2px; border-radius: 4px 4px 0 0; background: #C08E22; transition: height .5s cubic-bezier(.2, .7, .2, 1), filter .15s; } .cols > div:hover i { filter: brightness(1.25); }
+.cols i.zero { background: rgba(255,255,255,.14); }
+.cols small { height: 2.4em; margin-top: 7px; color: var(--ink2); font-size: .74rem; line-height: 1.2; white-space: nowrap; text-align: center; }
+.pie { display: flex; align-items: center; gap: clamp(18px, 3vw, 36px); min-height: 180px; } .pie svg { flex: none; width: 170px; height: 170px; } .pie path { transition: filter .15s; } .pie path:hover { filter: brightness(1.25); }
+.pie svg text { fill: var(--ink); text-anchor: middle; font-weight: 700; font-size: 30px; } .pie svg text + text { fill: var(--ink2); font-weight: 400; font-size: 13px; }
+.pie ul { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; display: grid; gap: 10px; } .pie li { display: grid; grid-template-columns: 11px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: .92rem; }
+.pie li::before { content: ""; width: 11px; height: 11px; border-radius: 3px; background: var(--c); } .pie li span { overflow: hidden; text-overflow: ellipsis; } .pie li em { font-style: normal; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.tip { position: fixed; z-index: 9; pointer-events: none; padding: 6px 10px; border-radius: 8px; background: #1B2622; border: 1px solid var(--edge); font-size: .82rem; transform: translate(-50%, calc(-100% - 12px)); white-space: nowrap; }
+.note { margin: 0 0 16px; color: var(--ink2); font-size: .9rem; }
 .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
 .bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: .9rem; }
 .bars li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bars li em { font-style: normal; color: var(--ink2); font-variant-numeric: tabular-nums; }
 .bars li i { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: rgba(255,255,255,.07); overflow: hidden; }
-.bars li i::after { content: ""; display: block; height: 100%; width: var(--w); border-radius: 3px; background: linear-gradient(90deg, var(--gold), #E0A93A); }
-.bars.green li i::after { background: linear-gradient(90deg, #5DBB8F, var(--green)); }
+.bars li i::after { content: ""; display: block; height: 100%; width: var(--w); border-radius: 3px; background: #C08E22; }
 .empty { color: var(--ink3); font-size: .9rem; }
-.funnel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.funnel div { text-align: center; padding: 12px 6px; border-radius: 14px; background: rgba(255,255,255,.05); }
-.funnel b { display: block; font-size: 1.4rem; } .funnel small { color: var(--ink3); }
 #login { max-width: 440px; margin: 12vh auto 0; padding: 30px; }
 #login h2 { margin: 0 0 6px; font-size: 1.3rem; } #login p { color: var(--ink2); margin: 0 0 18px; }
 #login label { display: block; font-size: .8rem; color: var(--ink2); margin: 12px 0 6px; }
@@ -54,7 +61,7 @@ svg { display: block; width: 100%; height: 220px; overflow: visible; }
 .err { color: #F08A7A; font-size: .9rem; margin-top: 10px; }
 .foot { margin-top: 22px; color: var(--ink3); font-size: .8rem; display: flex; gap: 14px; flex-wrap: wrap; }
 .foot a { color: var(--ink2); }
-@media (max-width: 900px) { .kpi { grid-column: span 6; } .half, .third { grid-column: span 12; } }
+@media (max-width: 900px) { .range { margin-left: 0; width: 100%; justify-content: space-between; } .range button { padding: 11px 10px; } .grid { gap: 12px; } .card { padding: 18px; } .cols { gap: 4px; } .pie svg { width: 132px; height: 132px; } .kpi { grid-column: span 6; } .half, .third { grid-column: span 12; } }
 </style>
 </head>
 <body>
@@ -75,25 +82,24 @@ svg { display: block; width: 100%; height: 220px; overflow: visible; }
   </form>
 
   <main id="dash" hidden>
+    <p class="note" id="note" role="status" hidden></p>
     <div class="grid">
       <section class="glass card kpi"><h2>Visits</h2><b id="k-visits">–</b><small id="k-visits-d"></small></section>
-      <section class="glass card kpi"><h2>Busiest day</h2><b id="k-peak">–</b><small id="k-peak-d"></small></section>
+      <section class="glass card kpi"><h2 id="k-peak-h">Busiest day</h2><b id="k-peak">–</b><small id="k-peak-d"></small></section>
       <section class="glass card kpi"><h2>Donate clicks</h2><b id="k-donate">–</b><small>to Cal Poly Giving</small></section>
-      <section class="glass card kpi"><h2>Sponsor emails</h2><b id="k-sponsor">–</b><small>clicks on "Email us about sponsoring"</small></section>
+      <section class="glass card kpi"><h2>Sponsor emails</h2><b id="k-sponsor">–</b><small>from the Sponsorship page</small></section>
 
-      <section class="glass card chart"><h2>Visits per day</h2><svg id="spark" role="img" aria-label="Visits per day"></svg></section>
+      <section class="glass card chart"><h2 id="days-h">Visits per day</h2><div class="cols tall" id="days"></div></section>
 
-      <section class="glass card half"><h2>Pages</h2><ul class="bars" id="pages"></ul></section>
-      <section class="glass card half"><h2>Where visitors came from</h2><ul class="bars green" id="refs"></ul></section>
+      <section class="glass card half"><h2>Devices</h2><div class="pie" id="devices"></div></section>
+      <section class="glass card half"><h2>Where visitors came from</h2><div class="pie" id="refs"></div></section>
 
-      <section class="glass card half"><h2>How far people scroll</h2><div id="scroll"></div></section>
-      <section class="glass card half"><h2>Time on page</h2><ul class="bars green" id="time"></ul></section>
+      <section class="glass card half"><h2>How far people scroll on Home</h2><div class="cols" id="scroll"></div></section>
+      <section class="glass card half"><h2>Time on a page</h2><div class="cols" id="time"></div></section>
 
+      <section class="glass card third"><h2>Pages</h2><ul class="bars" id="pages"></ul></section>
       <section class="glass card third"><h2>Countries</h2><ul class="bars" id="locations"></ul></section>
-      <section class="glass card third"><h2>Devices</h2><ul class="bars green" id="sizes"></ul></section>
-      <section class="glass card third"><h2>Browsers</h2><ul class="bars" id="browsers"></ul></section>
-      <section class="glass card half"><h2>Operating systems</h2><ul class="bars green" id="systems"></ul></section>
-      <section class="glass card half"><h2>Links clicked</h2><ul class="bars" id="out"></ul></section>
+      <section class="glass card third"><h2>Links clicked</h2><ul class="bars" id="out"></ul></section>
     </div>
     <div class="foot"><span id="updated"></span><a id="full" target="_blank" rel="noopener">Full GoatCounter dashboard</a><button class="ghost" id="logout">Sign out</button></div>
   </main>
@@ -106,102 +112,115 @@ svg { display: block; width: 100%; height: 220px; overflow: visible; }
   const slug = (p) => p.replace(/^\//, "").replace(/\.html$/, "") || "index", pageName = (p) => nice[slug(p)] || p;
   let days = 7, cfg = JSON.parse(localStorage.getItem("pu-gc") || "null");
 
-  async function api(path, q = {}) {
+  /* GoatCounter allows 500 requests an hour per network and 4 a second, and every call from a browser counts twice (it asks permission first).
+     So: one call for pages and events, four for the lists, spaced out, and each range is remembered for 15 minutes. */
+  const KEEP = 15 * 60e3, store = (d) => "pu-gc-" + d;
+  const saved = (d) => { try { return JSON.parse(localStorage.getItem(store(d))); } catch (_) { return null; } };
+  let slot = 0, run = 0;
+  const wait = (ms) => new Promise((z) => setTimeout(z, ms));
+  const turn = () => { const now = Date.now(), at = Math.max(now, slot); slot = at + 600; return wait(at - now); };
+  async function api(id, d, path, q = {}) {
     const end = new Date(); end.setMinutes(0, 0, 0); end.setHours(end.getHours() + 1);
-    const start = new Date(end - days * 864e5);
-    const u = new URL(`https://${cfg.site}.goatcounter.com/api/v0/${path}`);
-    Object.entries({ start: start.toISOString(), end: end.toISOString(), ...q }).forEach(([k, v]) => u.searchParams.set(k, v));
-    const key = cfg.key;
+    const u = new URL(`https://${cfg.site}.goatcounter.com/api/v0/${path}`), key = cfg.key;
+    Object.entries({ start: new Date(end - d * 864e5).toISOString(), end: end.toISOString(), ...q }).forEach(([k, v]) => u.searchParams.set(k, v));
     for (let t = 0; ; t++) {
-      await turn();
-      let r = null; try { r = await fetch(u, { headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" } }); } catch (_) { /* a rate-limit answer is unreadable from a browser and lands here */ }
+      await turn(); if (id !== run) throw Object.assign(new Error("replaced"), { old: true }); // another range was picked meanwhile
+      let r = null; try { r = await fetch(u, { headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" } }); } catch (_) { /* offline, or over the limit: a browser can't tell which */ }
       if (r && r.ok) return r.json();
       if (r && (r.status === 401 || r.status === 403)) throw Object.assign(new Error("Not accepted."), { badKey: true });
-      if (t >= 5) throw new Error("Couldn't reach GoatCounter. Try again in a minute.");
-      await new Promise((z) => setTimeout(z, 1100));
+      if (t) throw new Error("busy"); await wait(1500); // one more try, no hammering
     }
   }
-  // GoatCounter allows 4 requests a second: start one every 350 ms
-  let slot = 0;
-  const turn = () => { const now = Date.now(), at = Math.max(now, slot); slot = at + 350; return new Promise((z) => setTimeout(z, at - now)); };
-  // every page and event, 100 at a time
-  async function allHits() {
-    const out = [];
-    for (let i = 0; i < 5; i++) {
-      const h = await api("stats/hits", { limit: 100, daily: true, ...(out.length ? { exclude_paths: out.map((x) => x.path_id).join(",") } : {}) });
-      out.push(...(h.hits || [])); if (!h.more || !(h.hits || []).length) break;
+  async function fetchRange(id, d) {
+    let hits = [];
+    for (let i = 0; i < 4; i++) { // 100 pages and events at a time
+      const h = await api(id, d, "stats/hits", { limit: 100, daily: d > 1, ...(hits.length ? { exclude_paths: hits.map((x) => x.path_id).join(",") } : {}) });
+      hits = hits.concat(h.hits || []); if (!h.more || !(h.hits || []).length) break;
     }
-    return out;
+    const pages = hits.filter((x) => !x.event).map((x) => x.path_id).join(","), st = {};
+    // include_paths: only page visits, otherwise these also count every click and scroll mark
+    for (const k of ["sizes", "toprefs", "locations"]) st[k] = pages ? (await api(id, d, "stats/" + k, { limit: 20, include_paths: pages })).stats || [] : [];
+    const data = { at: Date.now(), st, hits: hits.map((h) => ({ path: h.path, event: h.event, count: h.count, stats: h.event ? undefined : (h.stats || []).map((x) => (d > 1 ? { day: x.day, daily: x.daily } : { day: x.day, hourly: x.hourly })) })) };
+    try { localStorage.setItem(store(d), JSON.stringify(data)); } catch (_) { /* full or blocked: works without */ }
+    return data;
   }
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   function bars(el, rows, n = 7) {
     rows = rows.filter((r) => r.count > 0).slice(0, n);
-    if (!rows.length) { el.outerHTML = `<p class="empty" id="${el.id}">Nothing yet for this range.</p>`; return; }
+    if (!rows.length) { el.innerHTML = `<li class="empty">Nothing yet for this range.</li>`; return; }
     const max = Math.max(...rows.map((r) => r.count));
     el.innerHTML = rows.map((r) => `<li><span>${esc(r.name)}</span><em>${r.count.toLocaleString()}</em><i style="--w:${(100 * r.count / max).toFixed(1)}%"></i></li>`).join("");
   }
-  function spark(daysList) {
-    const svg = $("#spark"), W = svg.clientWidth || 1000, H = 220, pad = 26, n = daysList.length;
-    const max = Math.max(1, ...daysList.map((d) => d.v)), x = (i) => pad + (W - 2 * pad) * (n < 2 ? 0.5 : i / (n - 1)), y = (v) => H - pad - (H - 2 * pad) * v / max;
-    const pts = daysList.map((d, i) => [x(i), y(d.v)]);
-    const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
-    const area = `${line} L${x(n - 1).toFixed(1)} ${H - pad} L${x(0).toFixed(1)} ${H - pad} Z`;
-    const ticks = daysList.map((d, i) => ({ d, i })).filter(({ i }) => n <= 10 || i % Math.ceil(n / 8) === 0 || i === n - 1);
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.innerHTML = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C75C" stop-opacity=".45"/><stop offset="1" stop-color="#F2C75C" stop-opacity="0"/></linearGradient></defs>
-      <line x1="${pad}" x2="${W - pad}" y1="${H - pad}" y2="${H - pad}" stroke="rgba(255,255,255,.12)"/>
-      <path d="${area}" fill="url(#g)"/><path d="${line}" fill="none" stroke="#F2C75C" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-      ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${n > 40 ? 0 : 3.2}" fill="#F2C75C"><title>${daysList[i].day}: ${daysList[i].v}</title></circle>`).join("")}
-      ${ticks.map(({ d, i }) => `<text x="${x(i)}" y="${H - 6}" fill="rgba(236,234,228,.4)" font-size="11" text-anchor="middle">${d.day.slice(5)}</text>`).join("")}
-      <text x="${pad}" y="${pad - 8}" fill="rgba(236,234,228,.4)" font-size="11">${max}</text>`;
+  // hover or tap shows the exact number
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; document.body.append(tip);
+  addEventListener("pointermove", (e) => { const t = e.target.closest && e.target.closest("[data-tip]"); tip.hidden = !t; if (t) { tip.textContent = t.dataset.tip; const w = tip.offsetWidth / 2 + 8; tip.style.left = Math.min(innerWidth - w, Math.max(w, e.clientX)) + "px"; tip.style.top = e.clientY + "px"; } });
+  addEventListener("pointerdown", (e) => dispatchEvent(new PointerEvent("pointermove", e)));
+  const none = `<p class="empty">Nothing yet for this range.</p>`;
+  function cols(el, rows, unit = "", top = 0) { // rows: [{ name, v, tip }]
+    const max = top || Math.max(1, ...rows.map((r) => r.v)), every = Math.ceil(rows.length / (innerWidth < 700 ? 6 : 12)), few = rows.length <= 14;
+    el.innerHTML = rows.some((r) => r.v) ? rows.map((r, i) => `<div data-tip="${esc(r.tip || r.name)}: ${r.v.toLocaleString()}${unit}">${few && r.v ? `<u>${r.v.toLocaleString()}${unit}</u>` : ""}<i class="${r.v ? "" : "zero"}" style="--h:${(64 * r.v / max).toFixed(1)}%"></i><small>${i % every ? "" : esc(r.name)}</small></div>`).join("") : none;
+  }
+  const HUE = ["#C08E22", "#2F9C70", "#5A86E6", "#C25F8F", "#75807B"]; // checked for colour-blind readers on this background; grey is always "Other"
+  function pie(el, rows, word) { // rows: [{ name, v, c }], each name keeps its colour whatever its rank
+    rows = rows.filter((r) => r.v > 0); const sum = rows.reduce((a, r) => a + r.v, 0); if (!sum) { el.innerHTML = none; return; }
+    const R = 84, r = 54, P = (q, a) => `${(90 + q * Math.sin(a)).toFixed(2)} ${(90 - q * Math.cos(a)).toFixed(2)}`; let a = 0;
+    const arcs = rows.map((x) => { const b = a + 2 * Math.PI * Math.min(x.v / sum, 0.99999), big = b - a > Math.PI ? 1 : 0, p = Math.round(100 * x.v / sum);
+      const d = `M${P(R, a)} A${R} ${R} 0 ${big} 1 ${P(R, b)} L${P(r, b)} A${r} ${r} 0 ${big} 0 ${P(r, a)} Z`; a = b; return `<path d="${d}" fill="${HUE[x.c]}" ${rows.length > 1 ? 'stroke="#111A17" stroke-width="2"' : ""} data-tip="${esc(x.name)}: ${x.v.toLocaleString()} (${p}%)"/>`; }).join("");
+    el.innerHTML = `<svg viewBox="0 0 180 180" role="img" aria-label="${esc(rows.map((x) => `${x.name} ${x.v}`).join(", "))}">${arcs}<text x="90" y="96">${sum.toLocaleString()}</text><text x="90" y="114">${word}</text></svg><ul>${rows.map((x) => `<li style="--c:${HUE[x.c]}"><span>${esc(x.name)}</span><em>${Math.round(100 * x.v / sum)}%</em></li>`).join("")}</ul>`;
+  }
+  const nice2 = (d, o) => d.toLocaleDateString([], { timeZone: "UTC", ...o });
+  function timeline(pageHits) { // hours for a day, days up to a month, then weeks and months
+    const m = new Map(), add = (k, v) => m.set(k, (m.get(k) || 0) + v);
+    if (days === 1) {
+      pageHits.forEach((h) => (h.stats || []).forEach((s) => (s.hourly || []).forEach((v, i) => add(Date.parse(s.day + "T00:00Z") + i * 36e5, v))));
+      const now = Date.now(); return [...m].filter(([t]) => t <= now && t > now - 864e5).sort((a, b) => a[0] - b[0]).map(([t, v]) => { const n = new Date(t).toLocaleTimeString([], { hour: "numeric" }); return { name: n, v }; });
+    }
+    pageHits.forEach((h) => (h.stats || []).forEach((s) => add(s.day, s.daily)));
+    const d = [...m].sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => ({ t: new Date(k + "T00:00Z"), v }));
+    if (days <= 30) return d.map((x) => ({ name: nice2(x.t, { month: "short", day: "numeric" }), v: x.v }));
+    const g = new Map(); d.forEach((x, i) => { const k = days > 90 ? nice2(x.t, { month: "short", year: "2-digit" }) : Math.floor((d.length - 1 - i) / 7); const o = g.get(k) || { name: days > 90 ? nice2(x.t, { month: "short" }) : nice2(x.t, { month: "short", day: "numeric" }), tip: days > 90 ? k : "Week of " + nice2(x.t, { month: "short", day: "numeric" }), v: 0 }; o.v += x.v; g.set(k, o); });
+    return [...g.values()];
   }
 
   // events are named by js/club.js: click-donate, click-sponsor-email, out-<host>, scroll-<page>-<pct>, time-<page>-<bucket>
-  function render(t, hits, st) {
-    const sum = (f) => hits.filter((h) => f(h.path)).reduce((a, h) => a + h.count, 0);
-    const pageHits = hits.filter((h) => !h.event);
-    $("#k-visits").textContent = (t.total - (t.total_events || 0)).toLocaleString(); // clicks and scroll marks are events, not visits
-    $("#k-visits-d").textContent = `in the last ${days === 1 ? "24 hours" : days + " days"}`;
-    const perDay = {}; pageHits.forEach((h) => (h.stats || []).forEach((s) => (perDay[s.day] = (perDay[s.day] || 0) + s.daily)));
-    const daily = (t.stats || []).map((s) => ({ day: s.day, v: demo ? s.daily : perDay[s.day] || 0 }));
-    const peak = daily.reduce((a, d) => (d.v > a.v ? d : a), { v: 0, day: "" });
-    $("#k-peak").textContent = peak.v.toLocaleString(); $("#k-peak-d").textContent = peak.day || "";
-    $("#k-donate").textContent = sum((p) => p === "click-donate").toLocaleString();
-    $("#k-sponsor").textContent = sum((p) => p === "click-sponsor-email").toLocaleString();
-    spark(daily);
-    const byPage = {}; pageHits.forEach((h) => { const n = pageName(h.path); byPage[n] = (byPage[n] || 0) + h.count; });
-    bars($("#pages"), Object.entries(byPage).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count), 9);
-    bars($("#refs"), st.toprefs.map((r) => ({ name: r.name || "Typed in or bookmarked", count: r.count })));
-    bars($("#out"), hits.filter((h) => h.path.startsWith("out-") || h.path === "click-email").map((h) => ({ name: h.path === "click-email" ? "Club email" : h.path.slice(4), count: h.count })));
-    for (const k of ["locations", "sizes", "browsers", "systems"]) bars($("#" + k), st[k]);
-    // scroll: per page, the share of visits that got 50% and 100% of the way down
-    const sc = {}; hits.forEach((h) => { const m = /^scroll-(.+)-(\d+)$/.exec(h.path); if (m) (sc[m[1]] ||= {})[m[2]] = h.count; });
-    const views = {}; pageHits.forEach((h) => (views[slug(h.path)] = (views[slug(h.path)] || 0) + h.count));
-    const keys = Object.keys(sc).sort((a, b) => (views[b] || 0) - (views[a] || 0)).slice(0, 4);
-    $("#scroll").innerHTML = keys.length ? keys.map((k) => { const v = Math.max(views[k] || 0, sc[k][25] || 0, 1);
-      return `<div style="margin-bottom:12px"><div style="font-size:.85rem;color:var(--ink2);margin-bottom:6px">${esc(pageName(k + ".html"))}</div><div class="funnel">${[25, 50, 75, 100].map((m) => `<div><b>${Math.round(100 * (sc[k][m] || 0) / v)}%</b><small>reach ${m}%</small></div>`).join("")}</div></div>`; }).join("")
-      : `<p class="empty">Nothing yet for this range.</p>`;
+  function render({ hits, st, at }) {
+    const sum = (n) => hits.filter((h) => h.path === n).reduce((a, h) => a + h.count, 0), pageHits = hits.filter((h) => !h.event);
+    const line = timeline(pageHits), peak = line.reduce((a, d) => (d.v > a.v ? d : a), { v: 0, name: "" }), step = days === 1 ? "hour" : days <= 30 ? "day" : days <= 90 ? "week" : "month";
+    $("#k-visits").textContent = pageHits.reduce((a, h) => a + h.count, 0).toLocaleString();
+    $("#k-visits-d").textContent = `in the last ${{ 1: "24 hours", 365: "year" }[days] || days + " days"}`;
+    $("#k-peak-h").textContent = `Busiest ${step}`; $("#k-peak").textContent = peak.v.toLocaleString(); $("#k-peak-d").textContent = peak.tip || peak.name;
+    $("#k-donate").textContent = sum("click-donate").toLocaleString(); $("#k-sponsor").textContent = sum("click-sponsor-email").toLocaleString();
+    $("#days-h").textContent = `Visits per ${step}`; cols($("#days"), line);
+    const dev = { phone: 0, largephone: 0, desktop: 1, desktophd: 1, tablet: 2 }, dn = ["Phones", "Computers", "Tablets", "", "Unknown"], dv = [0, 0, 0, 0, 0];
+    st.sizes.forEach((x) => (dv[dev[x.id] ?? 4] += x.count)); pie($("#devices"), dv.map((v, c) => ({ name: dn[c], v, c })), "visits");
+    const rn = ["Typed in or bookmarked", "Google", "Instagram", "LinkedIn", "Other"], rv = [0, 0, 0, 0, 0];
+    st.toprefs.forEach((x) => { const n = (x.name || "").toLowerCase(); rv[!n ? 0 : n.includes("google") ? 1 : n.includes("instagram") ? 2 : n.includes("linkedin") || n.includes("lnkd") ? 3 : 4] += x.count; });
+    pie($("#refs"), rv.map((v, c) => ({ name: rn[c], v, c })), "arrivals");
+    const home = pageHits.filter((h) => slug(h.path) === "index").reduce((a, h) => a + h.count, 0), q = [25, 50, 75, 100].map((m) => sum(`scroll-index-${m}`)), base = Math.max(home, ...q, 1);
+    cols($("#scroll"), [["A quarter", 0], ["Half", 1], ["Most", 2], ["The end", 3]].map(([name, i]) => ({ name, v: Math.round(100 * q[i] / base) })), "%", 100);
     const tb = {}; hits.forEach((h) => { const m = /^time-.+-(0-10s|10-30s|30-60s|1-3min|3min\+)$/.exec(h.path); if (m) tb[m[1]] = (tb[m[1]] || 0) + h.count; });
-    bars($("#time"), ["0-10s", "10-30s", "30-60s", "1-3min", "3min+"].map((b) => ({ name: b.replace("-", " to ").replace("min+", " min or more"), count: tb[b] || 0 })), 5);
-    $("#updated").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    cols($("#time"), [["0-10s", "0–10 s"], ["10-30s", "10–30 s"], ["30-60s", "30–60 s"], ["1-3min", "1–3 min"], ["3min+", "3 min+"]].map(([k, name]) => ({ name, v: tb[k] || 0 })));
+    const byPage = {}; pageHits.forEach((h) => { const n = pageName(h.path); byPage[n] = (byPage[n] || 0) + h.count; });
+    bars($("#pages"), Object.entries(byPage).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count), 8);
+    bars($("#locations"), st.locations);
+    bars($("#out"), hits.filter((h) => h.path.startsWith("out-") || h.path === "click-email").map((h) => ({ name: h.path === "click-email" ? "Club email" : h.path.slice(4).replace("join.slack.com", "Slack").replace("instagram.com", "Instagram").replace("linkedin.com", "LinkedIn"), count: h.count })));
+    $("#updated").textContent = "Updated " + new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   }
 
   async function load() {
     $("#login").hidden = true; $("#dash").hidden = false; $(".range").hidden = false; $("#head").hidden = false;
     $("#full").href = demo ? "#" : `https://${cfg.site}.goatcounter.com`;
-    if (demo) return render(...fake());
-    try {
-      const lists = ["toprefs", "locations", "sizes", "browsers", "systems"];
-      const [t, h] = await Promise.all([api("stats/total"), allHits()]);
-      // only page visits: without this the lists also count every click and scroll mark
-      const pages = h.filter((x) => !x.event).map((x) => x.path_id).join(","), st = {};
-      const got = await Promise.all(lists.map((p) => (pages ? api("stats/" + p, { limit: 8, include_paths: pages }) : { stats: [] })));
-      lists.forEach((k, i) => (st[k] = got[i].stats || []));
-      const size = { phone: "Phones", largephone: "Large phones", tablet: "Tablets", desktop: "Computers", desktophd: "Large monitors", unknown: "Unknown" };
-      st.sizes = st.sizes.map((x) => ({ ...x, name: x.name || size[x.id] || x.id })).sort((a, b) => b.count - a.count);
-      render(t, h, st);
-    } catch (e) { if (e.badKey) localStorage.removeItem("pu-gc"); showLogin(e.message); }
+    if (demo) return render(fake());
+    const id = ++run, d = days, old = saved(d), note = (t) => { $("#note").textContent = t; $("#note").hidden = !t; };
+    if (old) render(old); document.querySelector("#dash .grid").style.opacity = old ? "" : ".35"; note(old ? "" : "Getting the numbers…");
+    if (old && Date.now() - old.at < KEEP) return;
+    try { const data = await fetchRange(id, d); if (id === run) { render(data); note(""); document.querySelector("#dash .grid").style.opacity = ""; } }
+    catch (e) {
+      if (e.old || id !== run) return;
+      if (e.badKey) { localStorage.removeItem("pu-gc"); return showLogin(e.message); } // only a wrong key sends you back to the key screen
+      note(old ? "GoatCounter isn't answering right now, so these are the last saved numbers." : "GoatCounter isn't answering right now. It limits how often stats can be read; try again in a while.");
+    }
   }
   function showLogin(msg = "") { $("#dash").hidden = true; $(".range").hidden = true; $("#head").hidden = true; $("#login").hidden = false; $("#err").textContent = msg; }
 
@@ -214,13 +233,9 @@ svg { display: block; width: 100%; height: 220px; overflow: visible; }
     [["click-donate", 23], ["click-sponsor-email", 9], ["click-email", 6], ["out-instagram.com", 31], ["out-join.slack.com", 18], ["out-linkedin.com", 12]].forEach(([p, c]) => hits.push({ path: p, count: c, event: true }));
     for (const [p, v] of [["index", 900], ["aircraft", 410], ["osiris", 260], ["sponsorship", 180]]) [25, 50, 75, 100].forEach((m, i) => hits.push({ path: `scroll-${p}-${m}`, count: Math.round(v * [0.92, 0.7, 0.52, 0.38][i]), event: true }));
     [["0-10s", 310], ["10-30s", 420], ["30-60s", 360], ["1-3min", 280], ["3min+", 90]].forEach(([b, c]) => hits.push({ path: `time-index-${b}`, count: c, event: true }));
+    hits.forEach((h) => { if (!h.event) h.stats = stats.map((s) => ({ day: s.day, daily: Math.round(s.daily * h.count / 2255), hourly: Array.from({ length: 24 }, () => r(0, 5)) })); });
     const L = (a) => a.map(([name, count]) => ({ name, count }));
-    return [{ total: stats.reduce((a, s) => a + s.daily, 0), stats }, hits, {
-      toprefs: L([["", 640], ["google.com", 410], ["instagram.com", 220], ["linkedin.com", 96], ["calpoly.edu", 61]]),
-      locations: L([["United States", 1510], ["India", 66], ["Canada", 21], ["United Kingdom", 12]]),
-      sizes: L([["Phones", 1020], ["Computer monitors", 560], ["Tablets", 70]]),
-      browsers: L([["Safari", 820], ["Chrome", 690], ["Edge", 80], ["Firefox", 40]]),
-      systems: L([["iOS", 790], ["Windows", 410], ["macOS", 280], ["Android", 170]]) }];
+    return { at: Date.now(), hits, st: { sizes: [{ id: "phone", count: 1020 }, { id: "desktop", count: 560 }, { id: "tablet", count: 70 }], toprefs: L([["", 640], ["Google", 410], ["instagram.com", 220], ["linkedin.com", 96], ["calpoly.edu", 61]]), locations: L([["United States", 1510], ["India", 66], ["Canada", 21], ["United Kingdom", 12]]) } };
   }
 
   // The read-only GoatCounter key, sealed with the club's access key (AES-GCM, PBKDF2). The access key opens it; a raw API key still works too.
@@ -236,7 +251,7 @@ svg { display: block; width: 100%; height: 220px; overflow: visible; }
   }
   $("#login").addEventListener("submit", async (e) => { e.preventDefault(); const typed = $("#key").value.trim(); if (!typed) return;
     cfg = { site: $("#site").value.trim(), key: (await unseal(typed.toLowerCase())) || typed }; localStorage.setItem("pu-gc", JSON.stringify(cfg)); load(); });
-  $("#logout").addEventListener("click", () => { localStorage.removeItem("pu-gc"); cfg = null; showLogin(); });
+  $("#logout").addEventListener("click", () => { run++; ["pu-gc", ...[1, 7, 30, 90, 365].map(store)].forEach((k) => localStorage.removeItem(k)); cfg = null; showLogin(); });
   document.querySelectorAll(".range button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll(".range button").forEach((x) => x.setAttribute("aria-pressed", x === b)); days = +b.dataset.d; load(); }));
   if (demo || cfg) load(); else showLogin();

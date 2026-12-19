@@ -476,3 +476,47 @@ h2 { font-weight: 700; letter-spacing: -.015em; line-height: 1.12; text-wrap: ba
   .hero.field, .hero.below > img { margin-top: 7.1rem; }
   .hero.field img { aspect-ratio: 3 / 2; object-position: 50% 50%; }
 }
+
+.more { color: var(--poly-canyon); font-weight: 600; }
+.ac-card { position: relative; } .ac-card .more { display: none; }
+/* ---------- phone pass (most visitors are on an iPhone) ---------- */
+@media (max-width: 860px) {
+  .wide-only { display: none !important; }
+  /* header: full at the top of a page, only the tabs once you scroll */
+  .site-head { padding-top: .9rem; padding-bottom: 0; transition: transform .3s var(--ease); }
+  .site-head .brand, .site-head .head-donate { transition: opacity .2s; }
+  .site-head.solid { transform: translateY(calc(-1 * var(--row, 0px))); }
+  .site-head.solid .brand, .site-head.solid .head-donate { opacity: 0; pointer-events: none; }
+  .nav, .nav.open { padding-top: .15rem; }
+  .nav a { padding: .8rem 0; background-position: 0 calc(100% - .45rem); }
+  .nav .sub a, .nav .sub li:first-child + li a, .nav .sub li:first-child:not(.phone-only) a, .nav .sub li:last-child a { padding: .85rem 0; }
+  #competitions, #y2026, #y2025, #y2024, #research { scroll-margin-top: 2.6rem; }
+  /* rhythm: less empty space between sections */
+  section.block, .block, .year, .donate-band { padding-top: 3.2rem; padding-bottom: 3.2rem; }
+  .hero.photo .wrap { padding-bottom: 0; }
+  .site-foot { padding: 2rem var(--pad) 2.5rem; gap: 1.2rem; } .social a { display: inline-block; padding: .7rem 0; }
+  /* photo sets: swipe sideways, the next photo peeks in */
+  .gallery, .gallery.wide2, .year-body .gallery, .wrap .mosaic, .wrap .duo { display: flex; gap: .7rem; margin: 1.8rem calc(-1 * var(--pad)) 0; padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .gallery::-webkit-scrollbar, .mosaic::-webkit-scrollbar, .duo::-webkit-scrollbar { display: none; }
+  .gallery > *, .year-body .gallery > .media, .wrap .mosaic > *, .wrap .duo > * { flex: 0 0 86%; scroll-snap-align: start; }
+  .gallery .media, .gallery.wide2 .media, .year-body .gallery .media, .year-body .gallery .media.wide, .wrap .mosaic .media, .wrap .mosaic .full, .wrap .duo .media { aspect-ratio: 4 / 3; clip-path: none; }
+  .year-grid { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  /* Home: one flight clip per aircraft, the whole card opens its page */
+  .ac-card { display: flex; flex-direction: column; } .ac-card .ac-shot { display: none; }
+  .ac-card .ac-vid { order: -1; margin-top: 0; aspect-ratio: 5 / 4; } .ac-card .ac-year { margin-top: .9rem; }
+  .ac-card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; } .ac-card .more { display: block; margin-top: .5rem; }
+  .ac-grid { gap: 2.4rem; }
+  /* facts: number and label on one line */
+  .stats { grid-template-columns: minmax(0, 1fr); margin-top: 2rem; } .stat { display: grid; grid-template-columns: minmax(6.5rem, auto) 1fr; gap: 1rem; align-items: center; padding: .9rem 1.1rem; } .stat b { font-size: 1.5rem; }
+  /* sponsor logos two across, an odd last one spans the row */
+  .logos.wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } .logos.wall figure, .logos.wall figure:nth-child(n+7) { grid-column: auto; height: 7.2rem; padding: 0 .9rem; } .logos.wall:not(.four) figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .logos.wall:not(.four) img { max-width: 92%; max-height: 4.6rem; }
+  .bp { display: grid; place-items: center; line-height: 1; }
+}
+/* touch screens: no hover styles left stuck on after a tap */
+@media (hover: none) { .nav a:not([aria-current="page"]):hover { color: #f1efe9; background-size: 0 1px; } .card:hover { transform: none; border-color: var(--line); } }
+/* Home: one mission line between the hero and the aircraft */
+.mission { padding: clamp(4rem, 12vh, 8rem) 0; } .mission h2 { font-size: clamp(2.2rem, 5.6vw, 5rem); line-height: 1.04; max-width: 15em; } .mission p { color: var(--ink-2); margin-top: 1.1rem; font-size: clamp(1.05rem, 1.5vw, 1.3rem); }
+@media (max-width: 860px) { .mission { padding: 3.4rem 0 2.6rem; } }
+.mission p { color: var(--poly-canyon); font-weight: 600; font-size: clamp(1.25rem, 2vw, 1.7rem); }
+@media (max-width: 860px) { #competitions .seasons { margin-top: 1.4rem; margin-bottom: 0; } }

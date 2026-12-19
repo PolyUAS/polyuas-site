@@ -63,6 +63,9 @@
   const reveals = [...document.querySelectorAll("[data-reveal]")];
   const clamp = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
   let ticking = false;
+  const tabs = head.querySelector(".nav");
+  const rowH = () => head.style.setProperty("--row", `${Math.max(0, tabs.offsetTop - 2)}px`); // phones: how far the header slides up so only the tabs stay
+  rowH(); addEventListener("resize", rowH); addEventListener("load", rowH);
   function frame() {
     ticking = false;
     const vh = innerHeight;

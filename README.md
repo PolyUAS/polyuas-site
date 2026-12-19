@@ -45,7 +45,8 @@ Donations go to the club's Cal Poly Giving page (the `donate` link in `js/config
 Open **https://polyuas.org/dashboard**. Search engines don't index it and no page links to it.
 
 - The access key is `shadowfax`. Your browser remembers it, and **Sign out** forgets it. Anyone with it can view the stats, but nobody can change anything.
-- The dashboard shows visits per day, the most-visited pages, where visitors came from, country, device, browser and OS, how far people scroll, time on page, and clicks on Donate, the sponsor email and outside links.
+- The dashboard shows visits over time, devices, where visitors came from, how far people scroll on Home, time on a page, top pages, countries, and clicks on Donate, the sponsor email and outside links.
+- Numbers refresh every 15 minutes. GoatCounter allows 500 requests an hour per network; if that runs out, the dashboard shows the last saved numbers.
 - Use the buttons at the top to switch between 24 hours, 7 days, 30 days, 90 days and a year.
 - **Full GoatCounter dashboard** opens GoatCounter's own view for anything more.
 

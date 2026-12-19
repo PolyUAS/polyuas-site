@@ -35,7 +35,7 @@
       const lo = Math.floor(f), hi = Math.min(N - 1, lo + 1), c = cam[lo].map((v, j) => v + (cam[hi][j] - v) * (f - lo)), b = M.box[i], W = M.w, H = M.h;
       // the free area: right of the parts list on wide screens, between heading and caption on phones
       const d = cw / canvas.clientWidth, tall = cw < ch || canvas.clientWidth <= 860;
-      const x = tall ? 14 * d : cw * 0.27, y = (tall ? 140 : 92) * d, w = tall ? cw - 28 * d : cw * 0.7, h = ch - y - (tall ? 215 : 110) * d;
+      const x = tall ? 14 * d : cw * 0.27, y = (tall ? 112 : 92) * d, w = tall ? cw - 28 * d : cw * 0.7, h = ch - y - (tall ? 150 : 110) * d;
       const s = Math.min(w / ((c[2] - c[0]) * W), h / ((c[3] - c[1]) * H));
       const ox = x + w / 2 - ((c[0] + c[2]) / 2) * W * s, oy = y + h / 2 - ((c[1] + c[3]) / 2) * H * s;
       ctx.clearRect(0, 0, cw, ch); ctx.imageSmoothingQuality = "high";
@@ -58,8 +58,8 @@
       let k = 0; const next = () => { if (k >= order.length) return; const i = order[k++], im = new Image(); im.src = base + pad(i) + ".webp"; im.decode().then(() => { frames[i] = im; shown = ""; if (!raf) draw(); next(); }, next); };
       for (let w = 0; w < 6; w++) next();
     }
-    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); canvas.width = canvas.clientWidth * d; canvas.height = canvas.clientHeight * d; shown = ""; draw(); };
-    const span = () => sec.offsetHeight - innerHeight;
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 2), cw = Math.round(canvas.clientWidth * d), ch = Math.round(canvas.clientHeight * d); if (canvas.width === cw && canvas.height === ch) return; /* Safari's toolbar sliding away is not a resize */ canvas.width = cw; canvas.height = ch; shown = ""; draw(); };
+    const span = () => sec.offsetHeight - canvas.clientHeight; // not innerHeight: Safari changes that as its toolbar slides
     const onScroll = () => { if (!reduced) go(warp((-sec.getBoundingClientRect().top / span() - A) / (B - A))); };
     const jump = (v, how) => { load(); if (reduced) go(v); else scrollTo({ top: sec.offsetTop + (A + unwarp(v) * (B - A)) * span(), behavior: how }); };
     // a part name takes you to the moment its parts are fully out
@@ -77,9 +77,9 @@
     let goal = 0, now = 0, raf = 0, last = 0, W = 0, H = 0, views = [];
     function layout() {
       W = stage.clientWidth; H = stage.clientHeight; const phone = W <= 860;
-      const full = phone ? { s: W / (IW * 0.93), u: 0.5, v: 0.66, x: W / 2, y: H * 0.45 } : { s: Math.max(W / IW, H / IH), u: 0.5, v: 0.62, x: W / 2, y: H * 0.62 };
+      const full = phone ? { s: W / (IW * 0.93), u: 0.5, v: 0.66, x: W / 2, y: H * 0.46 } : { s: Math.max(W / IW, H / IH), u: 0.5, v: 0.62, x: W / 2, y: H * 0.62 };
       // free area beside (desktop) or above (phone) the facts card
-      const ax = phone ? 12 : W * 0.34, ay = phone ? 92 : 96, aw = phone ? W - 24 : W * 0.62, ah = phone ? H - ay - 300 : H - ay - 40;
+      const ax = phone ? 12 : W * 0.34, ay = phone ? 64 : 96, aw = phone ? W - 24 : W * 0.62, ah = phone ? H - ay - 250 : H - ay - 40;
       views = [full, ...boxes.map(([x0, y0, x1, y1]) => { const m = 0.04, bw = (x1 - x0 + 2 * m) * IW, bh = (y1 - y0 + 2 * m) * IH; return { s: Math.min(aw / bw, ah / bh), u: (x0 + x1) / 2, v: (y0 + y1) / 2, x: ax + aw / 2, y: ay + ah / 2 }; })];
     }
     function render() {
@@ -98,8 +98,8 @@
       now += (goal - now) * (1 - Math.exp(-dt * 13)); if (Math.abs(goal - now) < 0.0005) now = goal;
       render(); raf = now === goal ? 0 : requestAnimationFrame(tick);
     }
-    const onScroll = () => { const span = sec.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / span)); goal = at(p); if (reduced) { now = goal; render(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    const onScroll = () => { const span = sec.offsetHeight - H, p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / span)); goal = at(p); if (reduced) { now = goal; render(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
     addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", () => { layout(); render(); });
-    layout(); now = goal = at(Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / (sec.offsetHeight - innerHeight)))); render();
+    layout(); now = goal = at(Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / (sec.offsetHeight - H)))); render();
   });
 })();

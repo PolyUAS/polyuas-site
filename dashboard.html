@@ -92,9 +92,8 @@ svg { display: block; width: 100%; height: 220px; overflow: visible; }
       <section class="glass card third"><h2>Countries</h2><ul class="bars" id="locations"></ul></section>
       <section class="glass card third"><h2>Devices</h2><ul class="bars green" id="sizes"></ul></section>
       <section class="glass card third"><h2>Browsers</h2><ul class="bars" id="browsers"></ul></section>
-      <section class="glass card third"><h2>Operating systems</h2><ul class="bars green" id="systems"></ul></section>
-      <section class="glass card third"><h2>Links clicked</h2><ul class="bars" id="out"></ul></section>
-      <section class="glass card third"><h2>Languages</h2><ul class="bars green" id="languages"></ul></section>
+      <section class="glass card half"><h2>Operating systems</h2><ul class="bars green" id="systems"></ul></section>
+      <section class="glass card half"><h2>Links clicked</h2><ul class="bars" id="out"></ul></section>
     </div>
     <div class="foot"><span id="updated"></span><a id="full" target="_blank" rel="noopener">Full GoatCounter dashboard</a><button class="ghost" id="logout">Sign out</button></div>
   </main>
@@ -103,8 +102,8 @@ svg { display: block; width: 100%; height: 220px; overflow: visible; }
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s), demo = new URLSearchParams(location.search).has("demo");
-  const nice = { "index.html": "Home", "": "Home", "competitions.html": "Competitions", "aircraft.html": "Aircraft", "shadowfax.html": "Shadowfax", "osiris.html": "Osiris", "munin.html": "Munin", "team.html": "Team", "sponsorship.html": "Sponsorship" };
-  const pageName = (p) => nice[p.replace(/^\//, "")] || p;
+  const nice = { index: "Home", competitions: "Competitions (old link)", aircraft: "Aircraft (old link)", shadowfax: "Shadowfax", osiris: "Osiris", munin: "Munin", team: "Team", sponsorship: "Sponsorship", dashboard: "Dashboard" };
+  const slug = (p) => p.replace(/^\//, "").replace(/\.html$/, "") || "index", pageName = (p) => nice[slug(p)] || p;
   let days = 7, cfg = JSON.parse(localStorage.getItem("pu-gc") || "null");
 
   async function api(path, q = {}) {
@@ -112,9 +111,27 @@ svg { display: block; width: 100%; height: 220px; overflow: visible; }
     const start = new Date(end - days * 864e5);
     const u = new URL(`https://${cfg.site}.goatcounter.com/api/v0/${path}`);
     Object.entries({ start: start.toISOString(), end: end.toISOString(), ...q }).forEach(([k, v]) => u.searchParams.set(k, v));
-    const r = await fetch(u, { headers: { Authorization: `Bearer ${cfg.key}`, "Content-Type": "application/json" } });
-    if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "Not accepted." : `GoatCounter answered ${r.status}.`);
-    return r.json();
+    const key = cfg.key;
+    for (let t = 0; ; t++) {
+      await turn();
+      let r = null; try { r = await fetch(u, { headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" } }); } catch (_) { /* a rate-limit answer is unreadable from a browser and lands here */ }
+      if (r && r.ok) return r.json();
+      if (r && (r.status === 401 || r.status === 403)) throw Object.assign(new Error("Not accepted."), { badKey: true });
+      if (t >= 5) throw new Error("Couldn't reach GoatCounter. Try again in a minute.");
+      await new Promise((z) => setTimeout(z, 1100));
+    }
+  }
+  // GoatCounter allows 4 requests a second: start one every 350 ms
+  let slot = 0;
+  const turn = () => { const now = Date.now(), at = Math.max(now, slot); slot = at + 350; return new Promise((z) => setTimeout(z, at - now)); };
+  // every page and event, 100 at a time
+  async function allHits() {
+    const out = [];
+    for (let i = 0; i < 5; i++) {
+      const h = await api("stats/hits", { limit: 100, daily: true, ...(out.length ? { exclude_paths: out.map((x) => x.path_id).join(",") } : {}) });
+      out.push(...(h.hits || [])); if (!h.more || !(h.hits || []).length) break;
+    }
+    return out;
   }
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -144,21 +161,23 @@ svg { display: block; width: 100%; height: 220px; overflow: visible; }
   function render(t, hits, st) {
     const sum = (f) => hits.filter((h) => f(h.path)).reduce((a, h) => a + h.count, 0);
     const pageHits = hits.filter((h) => !h.event);
-    $("#k-visits").textContent = t.total.toLocaleString();
+    $("#k-visits").textContent = (t.total - (t.total_events || 0)).toLocaleString(); // clicks and scroll marks are events, not visits
     $("#k-visits-d").textContent = `in the last ${days === 1 ? "24 hours" : days + " days"}`;
-    const daily = (t.stats || []).map((s) => ({ day: s.day, v: s.daily }));
+    const perDay = {}; pageHits.forEach((h) => (h.stats || []).forEach((s) => (perDay[s.day] = (perDay[s.day] || 0) + s.daily)));
+    const daily = (t.stats || []).map((s) => ({ day: s.day, v: demo ? s.daily : perDay[s.day] || 0 }));
     const peak = daily.reduce((a, d) => (d.v > a.v ? d : a), { v: 0, day: "" });
     $("#k-peak").textContent = peak.v.toLocaleString(); $("#k-peak-d").textContent = peak.day || "";
     $("#k-donate").textContent = sum((p) => p === "click-donate").toLocaleString();
     $("#k-sponsor").textContent = sum((p) => p === "click-sponsor-email").toLocaleString();
     spark(daily);
-    bars($("#pages"), pageHits.map((h) => ({ name: pageName(h.path), count: h.count })), 9);
+    const byPage = {}; pageHits.forEach((h) => { const n = pageName(h.path); byPage[n] = (byPage[n] || 0) + h.count; });
+    bars($("#pages"), Object.entries(byPage).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count), 9);
     bars($("#refs"), st.toprefs.map((r) => ({ name: r.name || "Typed in or bookmarked", count: r.count })));
     bars($("#out"), hits.filter((h) => h.path.startsWith("out-") || h.path === "click-email").map((h) => ({ name: h.path === "click-email" ? "Club email" : h.path.slice(4), count: h.count })));
-    for (const k of ["locations", "sizes", "browsers", "systems", "languages"]) bars($("#" + k), st[k]);
+    for (const k of ["locations", "sizes", "browsers", "systems"]) bars($("#" + k), st[k]);
     // scroll: per page, the share of visits that got 50% and 100% of the way down
     const sc = {}; hits.forEach((h) => { const m = /^scroll-(.+)-(\d+)$/.exec(h.path); if (m) (sc[m[1]] ||= {})[m[2]] = h.count; });
-    const views = Object.fromEntries(pageHits.map((h) => [(h.path.replace(/^\//, "").replace(".html", "") || "index"), h.count]));
+    const views = {}; pageHits.forEach((h) => (views[slug(h.path)] = (views[slug(h.path)] || 0) + h.count));
     const keys = Object.keys(sc).sort((a, b) => (views[b] || 0) - (views[a] || 0)).slice(0, 4);
     $("#scroll").innerHTML = keys.length ? keys.map((k) => { const v = Math.max(views[k] || 0, sc[k][25] || 0, 1);
       return `<div style="margin-bottom:12px"><div style="font-size:.85rem;color:var(--ink2);margin-bottom:6px">${esc(pageName(k + ".html"))}</div><div class="funnel">${[25, 50, 75, 100].map((m) => `<div><b>${Math.round(100 * (sc[k][m] || 0) / v)}%</b><small>reach ${m}%</small></div>`).join("")}</div></div>`; }).join("")
@@ -173,10 +192,16 @@ svg { display: block; width: 100%; height: 220px; overflow: visible; }
     $("#full").href = demo ? "#" : `https://${cfg.site}.goatcounter.com`;
     if (demo) return render(...fake());
     try {
-      const [t, h, ...lists] = await Promise.all([api("stats/total"), api("stats/hits", { limit: 100 }), ...["toprefs", "locations", "sizes", "browsers", "systems", "languages"].map((p) => api("stats/" + p, { limit: 8 }))]);
-      const st = {}; ["toprefs", "locations", "sizes", "browsers", "systems", "languages"].forEach((k, i) => (st[k] = lists[i].stats || []));
-      render(t, h.hits || [], st);
-    } catch (e) { localStorage.removeItem("pu-gc"); showLogin(e.message); }
+      const lists = ["toprefs", "locations", "sizes", "browsers", "systems"];
+      const [t, h] = await Promise.all([api("stats/total"), allHits()]);
+      // only page visits: without this the lists also count every click and scroll mark
+      const pages = h.filter((x) => !x.event).map((x) => x.path_id).join(","), st = {};
+      const got = await Promise.all(lists.map((p) => (pages ? api("stats/" + p, { limit: 8, include_paths: pages }) : { stats: [] })));
+      lists.forEach((k, i) => (st[k] = got[i].stats || []));
+      const size = { phone: "Phones", largephone: "Large phones", tablet: "Tablets", desktop: "Computers", desktophd: "Large monitors", unknown: "Unknown" };
+      st.sizes = st.sizes.map((x) => ({ ...x, name: x.name || size[x.id] || x.id })).sort((a, b) => b.count - a.count);
+      render(t, h, st);
+    } catch (e) { if (e.badKey) localStorage.removeItem("pu-gc"); showLogin(e.message); }
   }
   function showLogin(msg = "") { $("#dash").hidden = true; $(".range").hidden = true; $("#head").hidden = true; $("#login").hidden = false; $("#err").textContent = msg; }
 
@@ -195,12 +220,11 @@ svg { display: block; width: 100%; height: 220px; overflow: visible; }
       locations: L([["United States", 1510], ["India", 66], ["Canada", 21], ["United Kingdom", 12]]),
       sizes: L([["Phones", 1020], ["Computer monitors", 560], ["Tablets", 70]]),
       browsers: L([["Safari", 820], ["Chrome", 690], ["Edge", 80], ["Firefox", 40]]),
-      systems: L([["iOS", 790], ["Windows", 410], ["macOS", 280], ["Android", 170]]),
-      languages: L([["English", 1580], ["Spanish", 40], ["Hindi", 22]]) }];
+      systems: L([["iOS", 790], ["Windows", 410], ["macOS", 280], ["Android", 170]]) }];
   }
 
   // The read-only GoatCounter key, sealed with the club's access key (AES-GCM, PBKDF2). The access key opens it; a raw API key still works too.
-  const SEALED = null;
+  const SEALED = { iter: 200000, salt: "S9xJHX9znRaoyEmyBhumXQ==", iv: "FNhIn6atcBnvjLz3", ct: "EXo11VHnfI+cgS01KUHDQaxHpcGVbC5ofSWdRq2yY/WXFsa9rX35Vt/ug/VM15vL/xUvDG/wrbaqvSBhleiPRw==" };
   const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
   async function unseal(pass) {
     if (!SEALED) return null;

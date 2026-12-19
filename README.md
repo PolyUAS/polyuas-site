@@ -3,7 +3,7 @@
 The site for Cal Poly Unmanned Aircraft Systems, live at **https://polyuas.org**.
 It is plain HTML, CSS and JavaScript hosted free on GitHub Pages. There is no build step, no server and no monthly bill.
 
-**Site analytics: [polyuas.org/dashboard](https://polyuas.org/dashboard).** Visits, pages, where people came from, devices, scroll depth and Donate/sponsor clicks. Paste the club's GoatCounter API key the first time ([details](#analytics-dashboard)).
+**Site analytics: [polyuas.org/dashboard](https://polyuas.org/dashboard).** Visits, pages, where people came from, devices, scroll depth and Donate/sponsor clicks. Access key: `shadowfax` ([details](#analytics-dashboard)).
 
 ## Change something on the site
 
@@ -44,7 +44,7 @@ Donations go to the club's Cal Poly Giving page (the `donate` link in `js/config
 
 Open **https://polyuas.org/dashboard**. Search engines don't index it and no page links to it.
 
-- The first time, paste the club's GoatCounter API key. It is saved in your browser only, and **Sign out** removes it.
+- The access key is `shadowfax`. Your browser remembers it, and **Sign out** forgets it. Anyone with it can view the stats, but nobody can change anything.
 - The dashboard shows visits per day, the most-visited pages, where visitors came from, country, device, browser and OS, how far people scroll, time on page, and clicks on Donate, the sponsor email and outside links.
 - Use the buttons at the top to switch between 24 hours, 7 days, 30 days, 90 days and a year.
 - **Full GoatCounter dashboard** opens GoatCounter's own view for anything more.
@@ -52,7 +52,7 @@ Open **https://polyuas.org/dashboard**. Search engines don't index it and no pag
 The counting is anonymous: no cookies and no personal data. That is why the footer only needs a one-line note.
 
 Account: GoatCounter site `polyuas` (https://polyuas.goatcounter.com), registered to polyuas@calpoly.edu. 
-To make a new API key, go to GoatCounter › Settings › API and give it the "Read statistics" permission only. Share the key with officers directly, never in the repo.
+To make a new API key, go to GoatCounter › Settings › API and give it the "Read statistics" permission only. The dashboard holds that key encrypted with the access key (`SEALED` in `dashboard.html`), so a new key has to be sealed again. Deleting the key in GoatCounter shuts off public viewing.
 The site code sits in `js/config.js` as `analytics: "polyuas"`. Leaving it empty turns analytics off.
 
 ## Domain

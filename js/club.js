@@ -34,7 +34,7 @@
     let cur = "";
     const spy = () => {
       let k = spies[0].dataset.spy;
-      for (const s of spies) if (s.getBoundingClientRect().top <= innerHeight * 0.45) k = s.dataset.spy;
+      for (const s of spies) if (s.getBoundingClientRect().top - (parseFloat(getComputedStyle(s).marginTop) || 0) <= innerHeight * 0.45) /* the aircraft stage is pulled up under the mission line */ k = s.dataset.spy;
       if (k === cur) return; cur = k;
       tabs.forEach((t) => (t.dataset.key === k ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current")));
       window.__section = k; document.dispatchEvent(new CustomEvent("section", { detail: k }));

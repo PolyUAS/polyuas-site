@@ -89,3 +89,10 @@
   .tc { bottom: 2.6rem; } .tc-go a { display: inline-block; padding: .7rem 0; }
   .explode h2 { top: 4.4rem; } .explode ol { bottom: 3.2rem; }
 }
+/* phones, Home: the lineup is centred in its stage, which leaves a blank strip above it; slide the stage up under the mission line so the picture starts right below the text.
+   46svh - 40vw = where the picture begins (see "full" in js/aircraft.js) */
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .mission { position: relative; z-index: 1; padding-bottom: 0; pointer-events: none; }
+  .mission + .tour { --lift: max(0px, calc(46svh - 40vw - 1.2rem)); margin-top: calc(-1 * var(--lift)); scroll-margin-top: calc(-1 * var(--lift)) !important; }
+  .tour .stage { background: var(--bg); }
+}

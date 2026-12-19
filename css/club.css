@@ -520,3 +520,4 @@ h2 { font-weight: 700; letter-spacing: -.015em; line-height: 1.12; text-wrap: ba
 @media (max-width: 860px) { .mission { padding: 3.4rem 0 2.6rem; } }
 .mission p { color: var(--poly-canyon); font-weight: 600; font-size: clamp(1.25rem, 2vw, 1.7rem); }
 @media (max-width: 860px) { #competitions .seasons { margin-top: 1.4rem; margin-bottom: 0; } }
+@media (max-width: 860px) { .mission h2 { font-size: min(2.5rem, 9.4vw); } }
